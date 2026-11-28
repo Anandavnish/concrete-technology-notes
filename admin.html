@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Workspace | Concrete Technology Portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  
+  <!-- Modern Clean Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+</head>
+<body class="admin-page-body">
+
+  <!-- ================= Screen 1: Secure Lock Screen ================= -->
+  <div id="admin-lock-screen" class="admin-auth-container">
+    <div class="admin-auth-card">
+      <div class="auth-icon-wrap">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+
+      <div class="auth-header">
+        <span class="auth-pill">Maintainer Access</span>
+        <h1 class="auth-title">Concrete Technology Admin</h1>
+        <p class="auth-desc">
+          Manage chapters, revision parts, Google Drive PDF notes, audio summaries, and exam schedule.
+        </p>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="auth-form">
+        <div class="auth-field">
+          <label for="input-pat" class="auth-label">GitHub Personal Access Token (PAT) <span style="font-weight: normal; color: var(--text-muted);">(Optional for local mode)</span></label>
+          <input 
+            type="password" 
+            id="input-pat" 
+            class="auth-input" 
+            placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" 
+            autocomplete="current-password"
+          >
+          <span class="auth-hint">Required only if publishing directly to your GitHub repository via GitHub REST API.</span>
+        </div>
+
+        <div class="auth-field">
+          <label for="input-repo" class="auth-label">GitHub Repository <span style="font-weight: normal; color: var(--text-muted);">(owner/repo)</span></label>
+          <input 
+            type="text" 
+            id="input-repo" 
+            class="auth-input" 
+            placeholder="Anandavnish/concrete-technology-notes" 
+            value="Anandavnish/concrete-technology-notes"
+          >
+        </div>
+
+        <div class="auth-remember-row">
+          <label class="auth-checkbox-label">
+            <input type="checkbox" id="auth-remember" checked>
+            <span>Remember credentials on this browser</span>
+          </label>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-direction: column;">
+          <button type="submit" id="btn-authenticate" class="btn-deliverable btn-primary-action auth-submit-btn">
+            <span>Unlock with GitHub PAT</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <button type="button" onclick="unlockLocalMode()" class="btn-deliverable btn-secondary-action" style="padding: 11px 14px; font-weight: 700;">
+            <span>⚡ Open in Local Mode (Export JSON)</span>
+          </button>
+        </div>
+
+        <div id="auth-status-msg" class="auth-status-msg"></div>
+      </form>
+
+      <div class="auth-footer-nav">
+        <a href="index.html" class="auth-back-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Back to Public Study Portal
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Screen 2: Unlocked Admin Dashboard ================= -->
+  <div id="admin-dashboard-screen" class="admin-dashboard-wrap" style="display: none;">
+    <!-- Top Nav Header -->
+    <header class="admin-top-nav">
+      <div class="container admin-nav-inner">
+        <div class="admin-nav-brand">
+          <span class="brand-badge">ADMIN</span>
+          <div style="min-width: 0;">
+            <h2 class="admin-nav-title">Concrete Technology Manager</h2>
+            <span class="admin-nav-subtitle" id="admin-nav-repo-info">Local Mode &bull; Export JSON when done</span>
+          </div>
+        </div>
+
+        <div class="admin-nav-actions">
+          <a href="index.html" target="_blank" class="admin-nav-link" title="Open public student portal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>Public Portal</span>
+          </a>
+
+          <button id="theme-toggle-admin-btn" class="btn-icon" aria-label="Toggle Theme Preview" title="Toggle Light/Dark Preview" onclick="toggleAdminTheme()">
+            <svg id="admin-theme-icon-dark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="admin-theme-icon-light" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+            </svg>
+          </button>
+
+          <button onclick="handleLogout()" class="btn-logout" title="Log out and lock workspace">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Log Out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="container admin-main-content">
+      <!-- Status & Stats Bar -->
+      <section class="admin-stats-card">
+        <div class="stats-overview">
+          <div class="stat-item">
+            <span class="stat-label">Total Chapters</span>
+            <span class="stat-val" id="stat-chapters-count">4 Chapters</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Total Parts</span>
+            <span class="stat-val" id="stat-modules-count">12 Parts</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">PDF Notes Status</span>
+            <span class="stat-val ready" id="stat-pdf-ready">0 / 12 Ready</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Audio Summaries</span>
+            <span class="stat-val" id="stat-audio-ready">0 / 12 Ready</span>
+          </div>
+        </div>
+
+        <div class="admin-quick-tip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span><strong>Workflow Tip:</strong> First select a <strong>Module / Chapter</strong> tab below, review or add its <strong>Parts</strong>, and paste your Google Drive links. Both <strong>Download</strong> and <strong>View in Drive</strong> actions are generated automatically!</span>
+        </div>
+      </section>
+
+      <!-- Course & Exam Settings Section -->
+      <section class="admin-settings-section">
+        <div class="admin-section-header">
+          <h3 class="admin-section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Course &amp; Exam Schedule Settings</span>
+          </h3>
+          <span class="admin-section-tag">Global Configuration</span>
+        </div>
+
+        <div class="admin-form-grid-3">
+          <div class="admin-field-group">
+            <label class="admin-field-label">Course Title</label>
+            <input type="text" id="setting-course-title" class="admin-field-input" value="Concrete Technology">
+          </div>
+
+          <div class="admin-field-group">
+            <label class="admin-field-label">Semester / Branch Badge</label>
+            <input type="text" id="setting-course-code" class="admin-field-input" value="CT • 3rd Sem">
+          </div>
+
+          <!-- Site-Wide Theme Selector (For Everyone Visiting) -->
+          <div class="admin-field-group">
+            <label class="admin-field-label">🎨 Website Theme Style (Site-Wide For Everyone)</label>
+            <select id="setting-site-theme" class="admin-field-input" onchange="handleSiteThemeChange()">
+              <option value="light">☀️ Clean Academic Light</option>
+              <option value="dark">🌙 Deep Focus Dark</option>
+              <option value="concrete">🏗️ Industrial Concrete Slate</option>
+              <option value="navy">🏛️ Deep Academic Navy</option>
+              <option value="amber">⚡ Construction Amber</option>
+            </select>
+          </div>
+
+          <div class="admin-field-group">
+            <label class="admin-field-label">Exam Date &amp; Time (ISO format)</label>
+            <input type="text" id="setting-exam-date" class="admin-field-input" value="2026-12-04T09:00:00" placeholder="YYYY-MM-DDTHH:mm:ss">
+          </div>
+
+          <div class="admin-field-group">
+            <label class="admin-field-label">Exam Date Display Label</label>
+            <input type="text" id="setting-exam-label" class="admin-field-input" value="Exam Date • 04 Dec 2026">
+          </div>
+
+          <div class="admin-field-group" style="grid-column: 1 / -1;">
+            <label class="admin-field-label">Course Description</label>
+            <input type="text" id="setting-course-desc" class="admin-field-input" value="High-yield short notes, formula sheets, and audio summaries for fast exam revision.">
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter / Module Priority Manager -->
+      <section>
+        <div class="admin-chapter-nav-wrap">
+          <div class="admin-chapter-nav-header">
+            <div>
+              <h3 class="admin-section-title" style="margin-bottom: 2px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span>Step 1: Select Module / Chapter</span>
+              </h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">
+                Module/Chapter is the primary parent. Select one to manage its parts &amp; paste Google Drive links.
+              </p>
+            </div>
+
+            <button type="button" class="btn-add-chapter-tab" onclick="addNewChapter()" title="Add a new chapter">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Add New Chapter</span>
+            </button>
+          </div>
+
+          <!-- Desktop Chapter Tabs Strip -->
+          <div id="admin-chapter-tabs-strip" class="admin-chapter-tabs-strip">
+            <!-- Dynamically populated by js/admin-page.js -->
+          </div>
+
+          <!-- Mobile Chapter Dropdown Selector -->
+          <select id="admin-chapter-select-mobile" class="admin-field-input admin-chapter-select-mobile" onchange="handleChapterSelectMobile(this.value)">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+
+        <!-- Active Chapter Detail & Parts List -->
+        <div id="admin-active-chapter-container">
+          <!-- Dynamically populated by js/admin-page.js -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Publishing Bar -->
+    <div class="admin-bottom-bar">
+      <div class="container admin-bottom-inner">
+        <div id="publish-status-msg" class="publish-status-msg"></div>
+
+        <div class="admin-bottom-actions">
+          <button type="button" onclick="exportBackupJson()" class="btn-deliverable btn-secondary-action" title="Download updated content.json file">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Export content.json</span>
+          </button>
+
+          <button type="button" id="btn-save-publish" onclick="saveAndPublishToGitHub()" class="btn-deliverable btn-primary-action btn-publish" title="Commit directly to GitHub repo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Publish Changes</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data/default-content.js?v=2.0"></script>
+  <script src="js/admin-page.js?v=2.0"></script>
+</body>
+</html>

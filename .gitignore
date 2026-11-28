@@ -1,0 +1,12 @@
+# System / OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# Local cache & logs
+*.log
+.system_generated/

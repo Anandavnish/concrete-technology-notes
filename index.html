@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concrete Technology | 3rd Sem Mid Sem Exam Short Notes & Audio</title>
+  <meta name="description" content="Civil Engineering 3rd Sem Concrete Technology Mid Sem exam revision portal with downloadable PDF short notes, formula sheets, and high-yield audio summaries.">
+  
+  <!-- Modern Clean Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-wrapper">
+        <span class="brand-badge">CIVIL</span>
+        <div class="brand-text">
+          <h1 class="brand-title">Concrete Technology</h1>
+          <p class="brand-subtitle">Mid Sem Short Notes & Audio</p>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" class="btn-icon" aria-label="Toggle Dark/Light Mode" title="Toggle Theme">
+          <svg id="theme-icon-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container">
+    <!-- Course Hero Section -->
+    <section class="course-hero">
+      <div class="course-meta-tags">
+        <span class="pill-tag accent" id="course-code">Civil Engg &bull; 3rd Sem</span>
+        <span class="pill-tag" id="course-parts-badge">4 Chapters &bull; 12 Parts</span>
+        <span class="pill-tag" id="exam-pill-tag">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: -1px;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="exam-pill-text">Exam: 04 Dec</span>
+        </span>
+      </div>
+
+      <h1 class="hero-title" id="course-title">Concrete Technology</h1>
+      <p class="hero-description" id="course-description">
+        High-yield short notes, formula sheets, and audio summaries for fast exam revision.
+      </p>
+
+      <!-- Top Trackers Grid: Exam Countdown & Study Progress -->
+      <div class="hero-trackers-grid">
+        <!-- Exam Countdown Status Card -->
+        <div class="study-tracker-card exam-tracker-card">
+          <div class="tracker-info">
+            <div class="tracker-header-title">
+              <svg class="tracker-title-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <h3>Exam Time Left</h3>
+            </div>
+            <p id="exam-date-label">Exam Date &bull; 04 Dec 2026</p>
+          </div>
+          <div class="countdown-badge-wrap">
+            <div id="exam-countdown-badge" class="exam-time-badge" title="Target Exam: 04 December 2026">
+              <span class="countdown-pulse-dot" aria-hidden="true"></span>
+              <span id="exam-time-left" class="countdown-value">Calculating...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study Completion Tracker -->
+        <div class="study-tracker-card">
+          <div class="tracker-info">
+            <div class="tracker-header-title">
+              <svg class="tracker-title-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <h3>Study Progress</h3>
+            </div>
+            <p id="tracker-count">0 of 12 completed</p>
+          </div>
+          <div class="tracker-progress-wrap">
+            <div class="progress-bar-track">
+              <div id="tracker-fill" class="progress-bar-fill"></div>
+            </div>
+            <span id="tracker-percent" class="tracker-percent">0%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Revision Chapters & Notes Section -->
+    <section>
+      <div class="section-heading-bar">
+        <h2 class="section-title">Course Chapters &amp; Revision Parts</h2>
+      </div>
+
+      <!-- Chapter Filter Tabs Strip -->
+      <div id="chapter-filter-container" class="chapter-filter-nav"></div>
+
+      <!-- Modules List dynamically rendered via app.js -->
+      <div id="modules-container" class="modules-list">
+        <!-- Rendered by js/app.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <p><strong>Concrete Technology Portal</strong> &bull; 3rd Sem Mid Sem Exam Notes</p>
+        <p class="footer-author">
+          Created by <a href="https://github.com/Anandavnish" target="_blank" rel="noopener noreferrer"><strong>Anand Avnish</strong></a> &bull; Civil Engineering Revision Series
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#course-title">Back to Top</a>
+        <a href="admin.html" class="footer-admin-link" title="Maintainer Portal to manage notes and links">Admin Workspace</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed Bottom Audio Player Bar -->
+  <div id="audio-player-bar" class="audio-player-bar">
+    <div class="audio-player-inner">
+      <!-- Track Meta -->
+      <div class="player-track-info">
+        <div id="player-track-week" class="player-track-week">Part 01</div>
+        <div id="player-track-title" class="player-track-title">Cement, Chemical &amp; Mineral Admixtures</div>
+      </div>
+
+      <!-- Central Controls: Native HTML5 Audio -->
+      <div id="player-html5-controls" class="player-center-controls">
+        <div class="player-btn-row">
+          <button id="player-play-btn" class="player-play-btn" onclick="togglePlayPause()" aria-label="Play/Pause">
+            <svg id="player-play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg id="player-pause-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+            <div id="player-loading-spinner" class="player-loading-spinner" style="display: none;"></div>
+          </button>
+        </div>
+
+        <div class="player-scrub-row">
+          <span id="player-time-current" class="player-time">00:00</span>
+          <input type="range" id="player-scrub" class="player-scrub-slider" min="0" max="100" value="0" step="0.1">
+          <span id="player-time-total" class="player-time">--:--</span>
+        </div>
+      </div>
+
+      <!-- Embedded Drive Player Container (Seamless In-Browser Fallback) -->
+      <div id="player-embed-container" class="player-embed-container" style="display: none;">
+        <iframe id="player-embed-frame" class="player-embed-frame" src="" allow="autoplay" frameborder="0"></iframe>
+      </div>
+
+      <!-- Right Controls: Speed Selector, Drive Source & Dismiss -->
+      <div class="player-right-controls">
+        <div id="player-speed-group" class="speed-selector-group">
+          <button class="speed-btn" data-speed="0.75" onclick="setPlaybackSpeed(0.75)">0.75x</button>
+          <button class="speed-btn active" data-speed="1.0" onclick="setPlaybackSpeed(1.0)">1x</button>
+          <button class="speed-btn" data-speed="1.25" onclick="setPlaybackSpeed(1.25)">1.25x</button>
+          <button class="speed-btn" data-speed="1.5" onclick="setPlaybackSpeed(1.5)">1.5x</button>
+          <button class="speed-btn" data-speed="2.0" onclick="setPlaybackSpeed(2.0)">2x</button>
+        </div>
+
+        <a id="player-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-player-link" title="Open source in Google Drive" style="display: none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Drive</span>
+        </a>
+
+        <button class="btn-close-player" onclick="closeAudioPlayer()" aria-label="Close Audio Player" title="Close player">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts with Cache-Busting -->
+  <script src="data/default-content.js?v=2.0"></script>
+  <script src="js/app.js?v=2.0"></script>
+</body>
+</html>
