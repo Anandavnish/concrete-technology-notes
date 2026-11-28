@@ -362,7 +362,7 @@
 
     if (titleInput && c.title) titleInput.value = c.title;
     if (codeInput && c.code) codeInput.value = c.code;
-    if (themeSelect) themeSelect.value = c.siteTheme || 'light';
+    if (themeSelect) themeSelect.value = c.siteTheme || 'auto';
     if (examDateInput && c.examDate) examDateInput.value = c.examDate;
     if (examLabelInput && c.examDateLabel) examLabelInput.value = c.examDateLabel;
     if (descInput && c.description) descInput.value = c.description;
@@ -1053,6 +1053,16 @@
       if (putRes.ok) {
         const putData = await putRes.json();
         adminState.fileSha = putData.content?.sha;
+        const publishedTheme = adminState.workingContent?.course?.siteTheme || 'auto';
+        localStorage.setItem('ct_last_global_theme', publishedTheme);
+        localStorage.removeItem('ct_theme_override');
+        if (typeof BroadcastChannel !== 'undefined') {
+          try {
+            const syncChannel = new BroadcastChannel('ct_portal_sync');
+            syncChannel.postMessage({ type: 'content_updated', content: adminState.workingContent });
+            syncChannel.close();
+          } catch (e) {}
+        }
         setPublishStatus(`✓ Changes published successfully! Commit: ${putData.commit.sha.slice(0, 7)}`, 'success');
       } else {
         const errData = await putRes.json().catch(() => ({}));
@@ -1109,25 +1119,32 @@
   }
 
   // Theme handling
+  const DARK_THEMES = ['dark', 'navy', 'amber', 'obsidian'];
+
+  function resolveAutoTheme() {
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+
   function initTheme() {
-    const saved = localStorage.getItem('ct_theme') || 'light';
+    const saved = localStorage.getItem('ct_admin_theme') || 'auto';
     applyTheme(saved);
   }
 
   window.toggleAdminTheme = function() {
     const current = document.documentElement.getAttribute('data-theme') || 'light';
-    const next = current === 'dark' ? 'light' : 'dark';
+    const next = DARK_THEMES.includes(current) ? 'light' : 'dark';
     applyTheme(next);
-    localStorage.setItem('ct_theme', next);
+    localStorage.setItem('ct_admin_theme', next);
   };
 
   function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
+    const resolved = theme === 'auto' ? resolveAutoTheme() : theme;
+    document.documentElement.setAttribute('data-theme', resolved);
     const darkIcon = document.getElementById('admin-theme-icon-dark');
     const lightIcon = document.getElementById('admin-theme-icon-light');
 
     if (darkIcon && lightIcon) {
-      if (theme === 'dark' || theme === 'navy' || theme === 'amber') {
+      if (DARK_THEMES.includes(resolved)) {
         darkIcon.style.display = 'none';
         lightIcon.style.display = 'block';
       } else {

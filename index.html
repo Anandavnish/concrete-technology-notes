@@ -12,8 +12,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Application Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=2.2">
+  <link rel="stylesheet" href="css/style.css?v=2.3">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+  <script>
+    (function() {
+      var override = localStorage.getItem('ct_theme_override');
+      var lastGlobal = localStorage.getItem('ct_last_global_theme') || 'auto';
+      var t = override || lastGlobal;
+      if (t === 'auto') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
 
@@ -216,6 +227,6 @@
 
   <!-- Scripts with Cache-Busting -->
   <script src="data/default-content.js?v=2.0"></script>
-  <script src="js/app.js?v=2.0"></script>
+  <script src="js/app.js?v=2.3"></script>
 </body>
 </html>

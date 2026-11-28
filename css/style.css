@@ -2199,6 +2199,36 @@ body {
   --modal-backdrop: rgba(11, 15, 23, 0.85);
 }
 
+/* OLED Midnight Obsidian Theme (Dark) */
+[data-theme="obsidian"] {
+  --bg-primary: #000000;
+  --bg-surface: #0A0A0C;
+  --bg-surface-subtle: #141418;
+  --bg-surface-elevated: #18181D;
+  --border-light: #1F1F26;
+  --border-medium: #2E2E38;
+  --border-strong: #10B981;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --text-inverse: #000000;
+  --accent-primary: #10B981;
+  --accent-hover: #059669;
+  --accent-brand: #10B981;
+  --accent-brand-subtle: #064E3B;
+  --status-ready-bg: rgba(6, 95, 70, 0.35);
+  --status-ready-text: #6EE7B7;
+  --status-ready-border: rgba(16, 185, 129, 0.4);
+  --status-ready-dot: #10B981;
+  --status-progress-bg: rgba(146, 64, 14, 0.3);
+  --status-progress-text: #FCD34D;
+  --status-progress-border: rgba(245, 158, 11, 0.4);
+  --status-progress-dot: #F59E0B;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.8);
+  --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.9);
+  --modal-backdrop: rgba(0, 0, 0, 0.9);
+}
+
 /* ===================================================================
    Hierarchical Chapter & Part System (Public Portal)
    =================================================================== */

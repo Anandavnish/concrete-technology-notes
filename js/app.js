@@ -195,9 +195,9 @@ async function loadContent() {
   applySiteDefaultTheme();
   renderApp();
 
-  // Fetch live data/content.json
+  // Fetch live data/content.json with no-store to bypass browser cache
   try {
-    const res = await fetch(`data/content.json?t=${Date.now()}`);
+    const res = await fetch(`data/content.json?t=${Date.now()}`, { cache: 'no-store' });
     if (res.ok) {
       const data = await res.json();
       if (data && Array.isArray(data.modules)) {
@@ -229,13 +229,33 @@ async function loadContent() {
   }
 }
 
-// Apply the global site theme specified by Admin
+const DARK_THEMES = ['dark', 'navy', 'amber', 'obsidian'];
+
+function isDarkTheme(theme) {
+  return DARK_THEMES.includes(theme);
+}
+
+function resolveAutoTheme() {
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+
+// Apply the global site theme specified by Admin (or device mode if 'auto')
 function applySiteDefaultTheme() {
-  const globalTheme = state.content?.course?.siteTheme;
-  const localSaved = localStorage.getItem('ct_theme');
-  // If global site theme is set in content.json, honor it as default
-  const theme = localSaved || globalTheme || 'light';
-  applyTheme(theme);
+  const globalTheme = state.content?.course?.siteTheme || 'auto';
+  const lastGlobal = localStorage.getItem('ct_last_global_theme');
+
+  // When admin publishes a new site-wide theme, clear any old personal override so everyone sees it immediately
+  if (lastGlobal !== globalTheme) {
+    localStorage.setItem('ct_last_global_theme', globalTheme);
+    localStorage.removeItem('ct_theme_override');
+  }
+
+  const userOverride = localStorage.getItem('ct_theme_override');
+  let targetTheme = userOverride || globalTheme;
+  if (targetTheme === 'auto') {
+    targetTheme = resolveAutoTheme();
+  }
+  applyTheme(targetTheme);
 }
 
 // ================= Render Application =================
@@ -971,17 +991,66 @@ document.addEventListener('DOMContentLoaded', () => {
   loadContent();
 });
 
-// ================= Theme Switcher =================
+// ================= Theme Switcher & Live Sync =================
 function initThemeToggle() {
   const toggleBtn = document.getElementById('theme-toggle-btn');
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme') || 'light';
-      const next = (current === 'dark' || current === 'navy' || current === 'amber') ? 'light' : 'dark';
+      const globalTheme = state.content?.course?.siteTheme || 'auto';
+      const preferredDark = isDarkTheme(globalTheme) ? globalTheme : 'dark';
+      const next = isDarkTheme(current) ? 'light' : preferredDark;
       applyTheme(next);
-      localStorage.setItem('ct_theme', next);
+      localStorage.setItem('ct_theme_override', next);
     });
   }
+
+  // Follow device light/dark mode automatically when siteTheme is 'auto' and user hasn't manually overridden
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleDeviceChange = () => {
+      const globalTheme = state.content?.course?.siteTheme || 'auto';
+      if (globalTheme === 'auto' && !localStorage.getItem('ct_theme_override')) {
+        applyTheme(resolveAutoTheme());
+      }
+    };
+    if (mq.addEventListener) {
+      mq.addEventListener('change', handleDeviceChange);
+    } else if (mq.addListener) {
+      mq.addListener(handleDeviceChange);
+    }
+  }
+
+  // Zero-latency cross-tab sync when Admin publishes changes
+  if (typeof BroadcastChannel !== 'undefined') {
+    const syncChannel = new BroadcastChannel('ct_portal_sync');
+    syncChannel.onmessage = (event) => {
+      if (event.data && event.data.type === 'content_updated' && event.data.content) {
+        const updated = event.data.content;
+        if (Array.isArray(updated.modules)) {
+          updated.modules = normalizeModules(updated.modules);
+          state.content = updated;
+          localStorage.setItem('ct_content_cache_v1', JSON.stringify(updated));
+          applySiteDefaultTheme();
+          renderApp();
+        }
+      }
+    };
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'ct_content_cache_v1' && e.newValue) {
+      try {
+        const updated = JSON.parse(e.newValue);
+        if (updated && Array.isArray(updated.modules)) {
+          updated.modules = normalizeModules(updated.modules);
+          state.content = updated;
+          applySiteDefaultTheme();
+          renderApp();
+        }
+      } catch (err) {}
+    }
+  });
 }
 
 function applyTheme(theme) {
@@ -990,7 +1059,7 @@ function applyTheme(theme) {
   const lightIcon = document.getElementById('theme-icon-light');
 
   if (darkIcon && lightIcon) {
-    if (theme === 'dark' || theme === 'navy' || theme === 'amber') {
+    if (isDarkTheme(theme)) {
       darkIcon.style.display = 'none';
       lightIcon.style.display = 'block';
     } else {

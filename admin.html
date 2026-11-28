@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=2.2">
+  <link rel="stylesheet" href="css/style.css?v=2.3">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
 </head>
 <body class="admin-page-body">
@@ -201,11 +201,16 @@
           <div class="admin-field-group">
             <label class="admin-field-label">🎨 Website Theme Style (Site-Wide For Everyone)</label>
             <select id="setting-site-theme" class="admin-field-input" onchange="handleSiteThemeChange()">
-              <option value="light">☀️ Clean Academic Light</option>
-              <option value="dark">🌙 Deep Focus Dark</option>
-              <option value="concrete">🏗️ Industrial Concrete Slate</option>
-              <option value="navy">🏛️ Deep Academic Navy</option>
-              <option value="amber">⚡ Construction Amber</option>
+              <option value="auto">🔄 Auto (Follow Visitor Device Mode)</option>
+              <optgroup label="Light Mode">
+                <option value="light">☀️ Clean Academic Light</option>
+              </optgroup>
+              <optgroup label="Dark Mode">
+                <option value="dark">🌙 Deep Focus Dark</option>
+                <option value="navy">🏛️ Deep Academic Navy</option>
+                <option value="amber">⚡ Construction Amber</option>
+                <option value="obsidian">🖤 OLED Midnight</option>
+              </optgroup>
             </select>
           </div>
 
@@ -298,6 +303,6 @@
 
   <!-- Scripts -->
   <script src="data/default-content.js?v=2.0"></script>
-  <script src="js/admin-page.js?v=2.3"></script>
+  <script src="js/admin-page.js?v=2.4"></script>
 </body>
 </html>

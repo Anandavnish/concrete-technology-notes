@@ -13,7 +13,7 @@ window.DEFAULT_COURSE_DATA = {
     "lastUpdated": "2026-11-20",
     "examDate": "2026-12-04T09:00:00",
     "examDateLabel": "Exam Date • 04 Dec 2026",
-    "siteTheme": "light"
+    "siteTheme": "auto"
   },
   "modules": [
     {
