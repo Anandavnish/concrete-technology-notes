@@ -75,11 +75,66 @@
       ]
     },
     {
-      "id": "module-1795891573149",
-      "moduleNumber": 2,
-      "chapterTitle": "Harden concert",
-      "description": "on the way",
-      "parts": []
+      "id": "module-3",
+      "moduleNumber": 3,
+      "chapterTitle": "Chapter 03: Hardened Concrete",
+      "description": "Short notes and audio summaries on strength, stress-strain, elasticity, creep, shrinkage, microstructure and NDT of hardened concrete",
+      "parts": [
+        {
+          "id": "part-3-1",
+          "partNumber": 1,
+          "partTitle": "Part 01: Strength & Testing",
+          "topics": "Compressive strength, cube vs cylinder, tensile strength, flexural strength, split tension, IRC 112 relations, shear strength, bond strength",
+          "pdf": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part01_Notes.pdf",
+            "note": "Generating short notes"
+          },
+          "audio": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part01_Audio.mp3",
+            "note": "Voice summary in preparation"
+          }
+        },
+        {
+          "id": "part-3-2",
+          "partNumber": 2,
+          "partTitle": "Part 02: Deformation Behaviour",
+          "topics": "Stress-strain behaviour, cracking stages, modulus of elasticity, Poisson's ratio, creep, creep coefficients, shrinkage types, dynamic modulus",
+          "pdf": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part02_Notes.pdf",
+            "note": "Generating short notes"
+          },
+          "audio": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part02_Audio.mp3",
+            "note": "Voice summary in preparation"
+          }
+        },
+        {
+          "id": "part-3-3",
+          "partNumber": 3,
+          "partTitle": "Part 03: Microstructure & NDT",
+          "topics": "Three-phase model, transition zone, Abram's law, gel-space ratio, maturity, curing, rebound hammer, UPV",
+          "pdf": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part03_Notes.pdf",
+            "note": "Generating short notes"
+          },
+          "audio": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part03_Audio.mp3",
+            "note": "Voice summary in preparation"
+          }
+        }
+      ]
     }
   ]
 }
