@@ -1895,12 +1895,14 @@ body {
     padding: 4px 10px;
   }
   .module-topics-row {
-    flex-direction: column;
-    gap: 5px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .topic-pill {
-    width: 100%;
-    padding: 5px 8px;
+    width: auto;
+    max-width: 100%;
+    padding: 4px 10px;
     font-size: 0.74rem;
   }
   .deliverables-grid {
