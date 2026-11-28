@@ -2246,23 +2246,28 @@ body {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* Chapter Section Block */
+/* Chapter Section Block - Unified Background for Chapter & Parts */
 .chapter-block {
-  margin-bottom: 36px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--accent-brand);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 32px;
+  overflow: hidden;
 }
 
 .chapter-banner {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-light);
-  border-left: 4px solid var(--accent-brand);
-  border-radius: var(--radius-md);
-  padding: 16px 20px;
-  margin-bottom: 16px;
+  background: var(--bg-surface-subtle);
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  border-radius: 0;
+  padding: 18px 24px;
+  margin-bottom: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  box-shadow: var(--card-shadow);
 }
 
 .chapter-banner-left {
@@ -2304,11 +2309,32 @@ body {
   white-space: nowrap;
 }
 
-/* Parts Grid */
+/* Parts Grid inside Unified Chapter Container */
 .chapter-parts-grid {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 0;
+}
+
+.chapter-block .module-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.chapter-block .module-card:last-child {
+  border-bottom: none;
+}
+
+.chapter-block .module-card:hover {
+  border-color: var(--border-light);
+  box-shadow: none;
+}
+
+.chapter-block .module-card.completed {
+  border-left: 4px solid var(--status-ready-dot);
 }
 
 /* ===================================================================
@@ -2604,5 +2630,6 @@ main.container {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
+    padding: 14px 16px;
   }
 }
