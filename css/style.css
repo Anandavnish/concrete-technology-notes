@@ -2319,6 +2319,51 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition-fast);
+}
+
+.chapter-block.is-collapsed .chapter-banner {
+  border-bottom: none;
+}
+
+.chapter-banner-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.chapter-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: transform var(--transition-normal), background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.chapter-banner:hover .chapter-collapse-btn {
+  border-color: var(--accent-brand);
+  color: var(--accent-brand);
+}
+
+.chapter-block.is-collapsed .chapter-collapse-btn svg {
+  transform: rotate(180deg);
+}
+
+.chapter-collapse-btn svg {
+  transition: transform var(--transition-normal);
+}
+
+.chapter-block.is-collapsed .chapter-parts-grid {
+  display: none;
 }
 
 .chapter-banner-left {
@@ -2682,5 +2727,10 @@ main.container {
     align-items: flex-start;
     gap: 10px;
     padding: 14px 16px;
+  }
+
+  .chapter-banner-right {
+    width: 100%;
+    justify-content: space-between;
   }
 }

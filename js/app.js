@@ -11,6 +11,7 @@ const state = {
   isPlaying: false,
   playbackSpeed: 1.0,
   studyProgress: JSON.parse(localStorage.getItem('ct_study_progress') || '{}'),
+  collapsedChapters: JSON.parse(localStorage.getItem('ct_collapsed_chapters') || '{}'),
   activeChapterFilter: 'all'
 };
 
@@ -320,29 +321,61 @@ function renderApp() {
     const parts = mod.parts || [];
     const completedPartsInChapter = parts.filter(p => state.studyProgress[p.id]).length;
 
+    const isCollapsed = !!state.collapsedChapters[mod.id];
     const chapterSection = document.createElement('section');
-    chapterSection.className = 'chapter-block';
+    chapterSection.className = `chapter-block ${isCollapsed ? 'is-collapsed' : ''}`;
     chapterSection.id = `section-${mod.id}`;
 
-    // Chapter Header Banner
+    // Chapter Header Banner (clickable to collapse/expand)
     const cleanChapterTitle = (mod.chapterTitle || 'Chapter').replace(/^Chapter\s*\d+\s*:\s*/i, '').trim() || mod.chapterTitle || 'Chapter';
     const chapterBanner = document.createElement('div');
     chapterBanner.className = 'chapter-banner';
+    chapterBanner.setAttribute('role', 'button');
+    chapterBanner.setAttribute('tabindex', '0');
+    chapterBanner.setAttribute('aria-expanded', String(!isCollapsed));
+    chapterBanner.setAttribute('aria-controls', `parts-${mod.id}`);
     chapterBanner.innerHTML = `
       <div class="chapter-banner-left">
         <span class="chapter-badge-label">CHAPTER ${mod.moduleNumber || mIndex + 1}</span>
         <h2 class="chapter-banner-title">${cleanChapterTitle}</h2>
         ${mod.description ? `<p class="chapter-banner-desc">${mod.description}</p>` : ''}
       </div>
-      <div class="chapter-parts-count-badge">
-        ${completedPartsInChapter} / ${parts.length} Completed
+      <div class="chapter-banner-right">
+        <div class="chapter-parts-count-badge">
+          ${completedPartsInChapter} / ${parts.length} Completed
+        </div>
+        <button type="button" class="chapter-collapse-btn" aria-label="${isCollapsed ? 'Expand' : 'Collapse'} ${cleanChapterTitle}" tabindex="-1">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
       </div>
     `;
+
+    const toggleChapterCollapse = () => {
+      const nextCollapsed = !chapterSection.classList.contains('is-collapsed');
+      chapterSection.classList.toggle('is-collapsed', nextCollapsed);
+      chapterBanner.setAttribute('aria-expanded', String(!nextCollapsed));
+      const btn = chapterBanner.querySelector('.chapter-collapse-btn');
+      if (btn) btn.setAttribute('aria-label', `${nextCollapsed ? 'Expand' : 'Collapse'} ${cleanChapterTitle}`);
+      state.collapsedChapters[mod.id] = nextCollapsed;
+      localStorage.setItem('ct_collapsed_chapters', JSON.stringify(state.collapsedChapters));
+    };
+
+    chapterBanner.addEventListener('click', toggleChapterCollapse);
+    chapterBanner.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleChapterCollapse();
+      }
+    });
+
     chapterSection.appendChild(chapterBanner);
 
     // Chapter Parts Grid
     const partsGrid = document.createElement('div');
     partsGrid.className = 'chapter-parts-grid';
+    partsGrid.id = `parts-${mod.id}`;
 
     parts.forEach((part, pIndex) => {
       const isCompleted = !!state.studyProgress[part.id];
