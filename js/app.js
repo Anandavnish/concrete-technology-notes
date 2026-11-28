@@ -321,7 +321,7 @@ function renderApp() {
     const parts = mod.parts || [];
     const completedPartsInChapter = parts.filter(p => state.studyProgress[p.id]).length;
 
-    const isCollapsed = !!state.collapsedChapters[mod.id];
+    const isCollapsed = state.collapsedChapters[mod.id] !== false;
     const chapterSection = document.createElement('section');
     chapterSection.className = `chapter-block ${isCollapsed ? 'is-collapsed' : ''}`;
     chapterSection.id = `section-${mod.id}`;
