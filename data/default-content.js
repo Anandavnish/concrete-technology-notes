@@ -6,7 +6,7 @@ window.DEFAULT_COURSE_DATA = {
   "course": {
     "title": "Concrete Technology",
     "subject": "Concrete Technology (CT)",
-    "semester": "3rd Sem Mid Sem Revision",
+    "semester": "3rd Sem End Sem Revision",
     "institution": "Civil Engineering Department",
     "code": "CT • 3rd Sem",
     "description": "High-yield short notes, formula sheets, and audio summaries for fast exam revision.",
