@@ -999,25 +999,21 @@
 
     const [owner, repo] = adminState.repo.split('/');
 
-    try {
-      // 1. Get latest file SHA
-      let sha = adminState.fileSha;
-      try {
-        const shaRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${CONFIG.dataFile}?ref=${CONFIG.branch}`, {
-          headers: {
-            'Authorization': `token ${adminState.pat}`,
-            'Accept': 'application/vnd.github.v3+json'
-          }
-        });
-        if (shaRes.ok) {
-          const shaData = await shaRes.json();
-          sha = shaData.sha;
+    async function fetchLatestSha() {
+      const shaRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${CONFIG.dataFile}?ref=${CONFIG.branch}`, {
+        cache: 'no-store',
+        headers: {
+          'Authorization': `token ${adminState.pat}`,
+          'Accept': 'application/vnd.github.v3+json'
         }
-      } catch (e) {}
+      });
+      if (!shaRes.ok) return null;
+      const shaData = await shaRes.json();
+      return shaData.sha || null;
+    }
 
-      // 2. Prepare Base64 JSON
+    async function putContent(sha) {
       const encodedContent = btoa(unescape(encodeURIComponent(jsonString)));
-
       const commitBody = {
         message: `Update Concrete Technology chapters and parts [${new Date().toISOString()}]`,
         content: encodedContent,
@@ -1025,9 +1021,9 @@
       };
       if (sha) commitBody.sha = sha;
 
-      // 3. Send PUT request to GitHub API
-      const putRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${CONFIG.dataFile}`, {
+      return fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${CONFIG.dataFile}`, {
         method: 'PUT',
+        cache: 'no-store',
         headers: {
           'Authorization': `token ${adminState.pat}`,
           'Accept': 'application/vnd.github.v3+json',
@@ -1035,6 +1031,24 @@
         },
         body: JSON.stringify(commitBody)
       });
+    }
+
+    try {
+      // 1. Get latest file SHA (bypassing browser cache)
+      let sha = adminState.fileSha;
+      try {
+        const freshSha = await fetchLatestSha();
+        if (freshSha) sha = freshSha;
+      } catch (e) {}
+
+      // 2. Send PUT request (and retry once on 409 SHA conflict)
+      let putRes = await putContent(sha);
+      if (putRes.status === 409) {
+        const freshSha = await fetchLatestSha().catch(() => null);
+        if (freshSha) {
+          putRes = await putContent(freshSha);
+        }
+      }
 
       if (putRes.ok) {
         const putData = await putRes.json();
