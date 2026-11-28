@@ -439,10 +439,6 @@ function renderApp() {
               ` : ''}
             </div>
 
-            <div class="deliverable-desc">
-              ${isPdfReady ? 'Consolidated exam revision notes' : (part.pdf?.note || 'Notes in preparation')}
-            </div>
-
             ${isPdfReady ? `
               <div class="deliverable-actions">
                 <!-- 1. Direct Download Button (triggers immediate download) -->
@@ -510,10 +506,6 @@ function renderApp() {
                   In Progress
                 </span>
               ` : ''}
-            </div>
-
-            <div class="deliverable-desc">
-              ${isAudioReady ? 'High-yield audio revision summary' : (part.audio?.note || 'Voice synthesis in preparation')}
             </div>
 
             ${isAudioReady ? `
