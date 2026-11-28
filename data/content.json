@@ -86,10 +86,10 @@
           "partTitle": "Part 01: Strength & Testing",
           "topics": "Compressive strength, cube vs cylinder, tensile strength, flexural strength, split tension, IRC 112 relations, shear strength, bond strength",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter03_Part01_Notes.pdf",
-            "note": "Generating short notes"
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1BKFTIUK3oECWDkvTgKl0refxpOSofqBb/view?usp=sharing",
+            "fileName": "CT_M3_P1_Strength_Tests.pdf",
+            "note": "Short notes PDF ready"
           },
           "audio": {
             "status": "in_progress",
@@ -104,10 +104,10 @@
           "partTitle": "Part 02: Deformation Behaviour",
           "topics": "Stress-strain behaviour, cracking stages, modulus of elasticity, Poisson's ratio, creep, creep coefficients, shrinkage types, dynamic modulus",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter03_Part02_Notes.pdf",
-            "note": "Generating short notes"
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1OSzTWlzbrROHxpV15e2DEHtCBuHUINgv/view?usp=sharing",
+            "fileName": "CT_M3_P2_Deformation_Creep_Shrinkage.pdf",
+            "note": "Short notes PDF ready"
           },
           "audio": {
             "status": "in_progress",
@@ -122,10 +122,10 @@
           "partTitle": "Part 03: Microstructure & NDT",
           "topics": "Three-phase model, transition zone, Abram's law, gel-space ratio, maturity, curing, rebound hammer, UPV",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter03_Part03_Notes.pdf",
-            "note": "Generating short notes"
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1hYIAZXUyI5hDBC2Og41YBvyZPh7O0Om0/view?usp=sharing",
+            "fileName": "CT_M3_P3_Microstructure_NDT.pdf",
+            "note": "Short notes PDF ready"
           },
           "audio": {
             "status": "in_progress",
