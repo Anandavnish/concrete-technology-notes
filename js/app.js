@@ -988,8 +988,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initThemeToggle();
   initExamCountdown();
+  initVisitCounter();
   loadContent();
 });
+
+// ================= Global Visit Counter =================
+async function initVisitCounter() {
+  const valueEl = document.getElementById('visit-count-value');
+  if (!valueEl) return;
+
+  const COUNTER_KEY = 'anandavnish-ct-notes-visits';
+  const SESSION_FLAG = 'ct_visit_counted';
+  const SESSION_CACHE = 'ct_visit_count_val';
+
+  const cached = sessionStorage.getItem(SESSION_CACHE);
+  if (cached) {
+    valueEl.textContent = Number(cached).toLocaleString();
+  }
+
+  const alreadyCounted = sessionStorage.getItem(SESSION_FLAG) === '1';
+  const endpoint = alreadyCounted
+    ? `https://countapi.mileshilliard.com/api/v1/get/${COUNTER_KEY}`
+    : `https://countapi.mileshilliard.com/api/v1/hit/${COUNTER_KEY}`;
+
+  try {
+    const res = await fetch(endpoint, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const count = Number(data && data.value);
+    if (!Number.isNaN(count)) {
+      valueEl.textContent = count.toLocaleString();
+      sessionStorage.setItem(SESSION_FLAG, '1');
+      sessionStorage.setItem(SESSION_CACHE, String(count));
+    }
+  } catch (err) {
+    // Keep cached count if available, otherwise leave '--'
+  }
+}
 
 // ================= Theme Switcher & Live Sync =================
 function initThemeToggle() {
