@@ -147,7 +147,7 @@
       } else {
         sessionStorage.removeItem(CONFIG.storageKey);
         localStorage.removeItem(CONFIG.storageKey);
-        setAuthStatus('Saved token expired or unauthorized. Please re-enter your GitHub PAT or use Local Mode.', 'error');
+        setAuthStatus('Saved token expired or unauthorized. Please re-enter your GitHub PAT.', 'error');
       }
     }
   }
@@ -200,7 +200,7 @@
     const repoPath = repoInput ? repoInput.value.trim() : `${CONFIG.defaultOwner}/${CONFIG.defaultRepo}`;
 
     if (!token) {
-      setAuthStatus('Please enter a GitHub Personal Access Token or click "Open in Local Mode"', 'error');
+      setAuthStatus('Please enter a valid GitHub Personal Access Token.', 'error');
       return;
     }
 
@@ -229,21 +229,25 @@
     }
   };
 
-  // Unlock in Local Mode (offline / export JSON mode)
+  // Local Mode is disabled for security
   window.unlockLocalMode = function() {
-    const repoPath = repoInput ? repoInput.value.trim() : 'Local Workspace';
-    unlockDashboard('', repoPath, true);
+    setAuthStatus('Local Mode is disabled. Please authenticate with your GitHub PAT.', 'error');
   };
 
-  // Switch to Dashboard
-  async function unlockDashboard(token, repoPath, isLocal) {
-    adminState.pat = token;
+  // Switch to Dashboard (requires verified GitHub PAT)
+  async function unlockDashboard(token, repoPath) {
+    if (!token || typeof token !== 'string' || !token.trim()) {
+      setAuthStatus('Authentication required: a valid GitHub PAT is required.', 'error');
+      return;
+    }
+
+    adminState.pat = token.trim();
     adminState.repo = repoPath || `${CONFIG.defaultOwner}/${CONFIG.defaultRepo}`;
-    adminState.isLocalMode = isLocal;
+    adminState.isLocalMode = false;
     adminState.isAuthenticated = true;
 
     if (repoInfoSubtitle) {
-      repoInfoSubtitle.textContent = isLocal ? 'Local Mode • Export JSON when done' : `${adminState.repo} • main`;
+      repoInfoSubtitle.textContent = `${adminState.repo} • main`;
     }
 
     if (lockScreen) lockScreen.style.display = 'none';
@@ -977,18 +981,18 @@
     if (statAudio) statAudio.textContent = `${audioReady} / ${totalParts} Ready`;
   }
 
-  // Save & Commit to GitHub (or local cache)
+  // Save & Commit to GitHub
   window.saveAndPublishToGitHub = async function() {
+    if (!adminState.isAuthenticated || !adminState.pat) {
+      setPublishStatus('Authentication required. Please log in with your GitHub PAT.', 'error');
+      return;
+    }
+
     collectCurrentChapterData();
 
     // Cache locally immediately so public portal gets changes right away
     const jsonString = JSON.stringify(adminState.workingContent, null, 2);
     localStorage.setItem('ct_content_cache_v1', jsonString);
-
-    if (adminState.isLocalMode || !adminState.pat) {
-      setPublishStatus('✓ Saved to browser local cache! Click "Export content.json" to download your file.', 'success');
-      return;
-    }
 
     if (btnPublish) btnPublish.disabled = true;
     setPublishStatus('Committing changes to GitHub repository...', 'info');
@@ -1049,6 +1053,10 @@
 
   // Export local JSON file backup
   window.exportBackupJson = function() {
+    if (!adminState.isAuthenticated || !adminState.pat) {
+      setPublishStatus('Authentication required. Please log in with your GitHub PAT.', 'error');
+      return;
+    }
     collectCurrentChapterData();
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(adminState.workingContent, null, 2));
     const a = document.createElement('a');

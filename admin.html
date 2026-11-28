@@ -37,15 +37,16 @@
 
       <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="auth-form">
         <div class="auth-field">
-          <label for="input-pat" class="auth-label">GitHub Personal Access Token (PAT) <span style="font-weight: normal; color: var(--text-muted);">(Optional for local mode)</span></label>
+          <label for="input-pat" class="auth-label">GitHub Personal Access Token (PAT)</label>
           <input 
             type="password" 
             id="input-pat" 
             class="auth-input" 
             placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" 
             autocomplete="current-password"
+            required
           >
-          <span class="auth-hint">Required only if publishing directly to your GitHub repository via GitHub REST API.</span>
+          <span class="auth-hint">Required. Must have repository push access to unlock and publish changes.</span>
         </div>
 
         <div class="auth-field">
@@ -61,7 +62,7 @@
 
         <div class="auth-remember-row">
           <label class="auth-checkbox-label">
-            <input type="checkbox" id="auth-remember" checked>
+            <input type="checkbox" id="auth-remember">
             <span>Remember credentials on this browser</span>
           </label>
         </div>
@@ -73,10 +74,6 @@
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
-          </button>
-
-          <button type="button" onclick="unlockLocalMode()" class="btn-deliverable btn-secondary-action" style="padding: 11px 14px; font-weight: 700;">
-            <span>⚡ Open in Local Mode (Export JSON)</span>
           </button>
         </div>
 
@@ -104,7 +101,7 @@
           <span class="brand-badge">ADMIN</span>
           <div style="min-width: 0;">
             <h2 class="admin-nav-title">Concrete Technology Manager</h2>
-            <span class="admin-nav-subtitle" id="admin-nav-repo-info">Local Mode &bull; Export JSON when done</span>
+            <span class="admin-nav-subtitle" id="admin-nav-repo-info">Authenticated via GitHub PAT</span>
           </div>
         </div>
 
