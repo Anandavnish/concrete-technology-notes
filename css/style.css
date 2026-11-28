@@ -444,6 +444,9 @@ body {
   padding: 24px;
   box-shadow: var(--card-shadow);
   transition: box-shadow var(--transition-normal), border-color var(--transition-normal);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .module-card:hover {
@@ -568,11 +571,13 @@ body {
 /* Deliverables Section (PDF & Audio) */
 .deliverables-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
   margin-top: 18px;
   padding-top: 18px;
   border-top: 1px solid var(--border-light);
+  width: 100%;
+  min-width: 0;
 }
 
 .deliverable-box {
@@ -585,6 +590,9 @@ body {
   justify-content: space-between;
   gap: 12px;
   transition: all var(--transition-fast);
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .deliverable-box.ready {
@@ -597,7 +605,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
+  min-width: 0;
 }
 
 .deliverable-type {
@@ -607,12 +617,14 @@ body {
   font-weight: 700;
   font-size: 0.9rem;
   color: var(--text-primary);
+  min-width: 0;
 }
 
 .deliverable-desc {
   font-size: 0.8rem;
   color: var(--text-muted);
   margin-top: -4px;
+  overflow-wrap: break-word;
 }
 
 .deliverable-placeholder {
@@ -647,6 +659,8 @@ body {
   border-radius: var(--radius-full);
   text-transform: uppercase;
   letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .status-badge.ready {
@@ -1869,13 +1883,13 @@ body {
     font-size: 0.74rem;
   }
   .deliverables-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     margin-top: 12px;
     padding-top: 12px;
   }
   .deliverable-box {
-    padding: 14px;
+    padding: 12px;
     gap: 10px;
   }
   .btn-deliverable {
