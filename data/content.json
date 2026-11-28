@@ -11,5 +11,68 @@
     "examDateLabel": "Exam Date • 04 Dec 2026",
     "siteTheme": "amber"
   },
-  "modules": []
+  "modules": [
+    {
+      "id": "module-1",
+      "moduleNumber": 1,
+      "chapterTitle": "Special Types of Concrete",
+      "description": "Short notes and audio summaries on eight special concretes: properties, mix design changes, IS codes, applications and limitations",
+      "parts": [
+        {
+          "id": "part-1-1",
+          "partNumber": 1,
+          "partTitle": "Part 01: Lightweight, Cellular & No-Fines Concrete",
+          "topics": "Lightweight aggregates, LWAC, Cellular concrete, AAC and CLC, No-fines concrete, IS 9142, IS 2185, IS 12727",
+          "pdf": {
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/15hv3qbyofHEuruNMYfJR6oRb8phDuCwS/view?usp=sharing",
+            "fileName": "CT_Special_Concrete_Part01_LWAC.pdf",
+            "note": "Short notes PDF ready"
+          },
+          "audio": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Special_Concrete_Part01_Audio.mp3",
+            "note": "Voice summary in preparation"
+          }
+        },
+        {
+          "id": "part-1-2",
+          "partNumber": 2,
+          "partTitle": "Part 02: Heavyweight, Fibre Reinforced & Polymer Concrete",
+          "topics": "Heavyweight aggregates, Radiation shielding, Fibre types, SFRC, SIFCON, ECC, PIC, PCC, Resin concrete, IS 16481, IS 17161",
+          "pdf": {
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1r0buVvEqV2-xPye-ubo7lHGOTuHVOIit/view?usp=sharing",
+            "fileName": "CT_Special_Concrete_Part02_Heavyweight_FRC_Polymer.pdf",
+            "note": "Short notes PDF ready"
+          },
+          "audio": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Special_Concrete_Part02_Audio.mp3",
+            "note": "Voice summary in preparation"
+          }
+        },
+        {
+          "id": "part-1-3",
+          "partNumber": 3,
+          "partTitle": "Part 03: High-Performance, Self-Compacting & Comparison",
+          "topics": "HSC and UHPC, IS 10262:2019 mix design, SCC fresh tests, Slump flow, L-box, V-funnel, Selection matrix of all eight concretes",
+          "pdf": {
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1O0GZaRi7OKUZWccomW3Wc1bxMulWE3KG/view?usp=sharing",
+            "fileName": "CT_Special_Concrete_Part03_HPC_SCC.pdf",
+            "note": "Short notes PDF ready"
+          },
+          "audio": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Special_Concrete_Part03_Audio.mp3",
+            "note": "Voice summary in preparation"
+          }
+        }
+      ]
+    }
+  ]
 }
