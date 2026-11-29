@@ -1922,19 +1922,37 @@ body {
   .admin-grid-2 {
     grid-template-columns: 1fr;
   }
+  .audio-player-bar {
+    padding: 10px 14px;
+  }
   .audio-player-inner {
     flex-wrap: wrap;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 10px;
   }
   .player-track-info {
-    max-width: 100%;
+    order: 1;
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    width: auto;
+  }
+  .player-right-controls {
+    order: 1;
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  .player-center-controls {
+    order: 2;
+    flex: 1 1 100%;
     width: 100%;
   }
   .player-embed-container {
+    order: 2;
+    flex: 1 1 100%;
     max-width: 100%;
     width: 100%;
     height: 180px;
-    order: 2;
   }
 }
 
