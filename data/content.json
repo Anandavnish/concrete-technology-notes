@@ -139,6 +139,34 @@
           }
         }
       ]
+    },
+    {
+      "id": "module-1795943520215",
+      "moduleNumber": 3,
+      "labelType": "Module",
+      "customNumber": "",
+      "chapterTitle": "Mix Concrete",
+      "description": "avl soon",
+      "parts": [
+        {
+          "id": "part-3-1",
+          "partNumber": 1,
+          "partTitle": "Question types",
+          "topics": "pls w8 for a while till generation",
+          "pdf": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part01_Notes.pdf",
+            "note": "Drafting revision notes"
+          },
+          "audio": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part01_Audio.mp3",
+            "note": "Voice summary in preparation"
+          }
+        }
+      ]
     }
   ]
 }
