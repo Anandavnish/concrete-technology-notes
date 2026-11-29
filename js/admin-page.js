@@ -452,15 +452,45 @@
     const wrapper = document.createElement('div');
     wrapper.className = 'admin-active-chapter-card';
 
+    const modulesCount = (adminState.workingContent.modules || []).length;
+    const isFirst = adminState.activeChapterIndex <= 0;
+    const isLast = adminState.activeChapterIndex >= modulesCount - 1;
+    const currentType = activeMod.labelType || 'Chapter';
+    const currentNum = (activeMod.customNumber !== undefined && activeMod.customNumber !== null)
+      ? String(activeMod.customNumber)
+      : (activeMod.moduleNumber ? String(activeMod.moduleNumber) : '');
+
     wrapper.innerHTML = `
       <!-- Chapter Metadata Header -->
       <div class="admin-chapter-header-row">
         <div style="flex: 1; min-width: 0;">
-          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-            <span class="brand-badge" style="font-size: 0.72rem;">SELECTED CHAPTER</span>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="brand-badge" style="font-size: 0.72rem;">SELECTED ITEM</span>
             <span class="pill-tag">${parts.length} ${parts.length === 1 ? 'Part' : 'Parts'}</span>
+            <span class="pill-tag">Position ${adminState.activeChapterIndex + 1} of ${modulesCount}</span>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="admin-grid-2" style="gap: 10px;">
+              <div>
+                <label class="admin-field-label" style="margin-bottom: 3px; display: block;">Display As (Chapter / Module)</label>
+                <select id="active-chapter-type" class="admin-field-input" style="width: 100%;" onchange="handleChapterMetaInput()">
+                  <option value="Chapter" ${currentType === 'Chapter' ? 'selected' : ''}>Chapter</option>
+                  <option value="Module" ${currentType === 'Module' ? 'selected' : ''}>Module</option>
+                </select>
+              </div>
+              <div>
+                <label class="admin-field-label" style="margin-bottom: 3px; display: block;">Custom Number <span style="font-weight: normal; color: var(--text-muted);">(Blank = no number)</span></label>
+                <input 
+                  type="text" 
+                  id="active-chapter-number" 
+                  class="admin-field-input" 
+                  value="${currentNum}" 
+                  placeholder="e.g. 1, 2, 3 or leave blank"
+                  style="width: 100%;"
+                  oninput="handleChapterMetaInput()"
+                >
+              </div>
+            </div>
             <div>
               <label class="admin-field-label" style="margin-bottom: 3px; display: block;">Chapter / Module Title</label>
               <input 
@@ -468,19 +498,19 @@
                 id="active-chapter-title" 
                 class="admin-field-input" 
                 value="${activeMod.chapterTitle || ''}" 
-                placeholder="e.g. Chapter 01: Cement & Admixtures"
+                placeholder="e.g. Special Types of Concrete"
                 style="width: 100%; font-size: 1.05rem; font-weight: 700;"
                 oninput="handleChapterMetaInput()"
               >
             </div>
             <div>
-              <label class="admin-field-label" style="margin-bottom: 3px; display: block;">Chapter Overview / Description</label>
+              <label class="admin-field-label" style="margin-bottom: 3px; display: block;">Overview / Description</label>
               <input 
                 type="text" 
                 id="active-chapter-desc" 
                 class="admin-field-input" 
                 value="${activeMod.description || ''}" 
-                placeholder="Brief summary of what this chapter covers"
+                placeholder="Brief summary of what this chapter/module covers"
                 style="width: 100%;"
                 oninput="handleChapterMetaInput()"
               >
@@ -488,13 +518,23 @@
           </div>
         </div>
 
-        <button type="button" class="btn-delete-module" onclick="deleteActiveChapter()" title="Delete this entire chapter">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="3 6 5 6 21 6"></polyline>
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-          </svg>
-          <span>Delete Chapter</span>
-        </button>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0;">
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-deliverable btn-secondary-action" onclick="moveActiveChapter(-1)" ${isFirst ? 'disabled style="opacity: 0.45; cursor: not-allowed; padding: 6px 10px; font-size: 0.78rem;"' : 'style="padding: 6px 10px; font-size: 0.78rem;"'} title="Move earlier in sequence">
+              ↑ Move Up
+            </button>
+            <button type="button" class="btn-deliverable btn-secondary-action" onclick="moveActiveChapter(1)" ${isLast ? 'disabled style="opacity: 0.45; cursor: not-allowed; padding: 6px 10px; font-size: 0.78rem;"' : 'style="padding: 6px 10px; font-size: 0.78rem;"'} title="Move later in sequence">
+              ↓ Move Down
+            </button>
+          </div>
+          <button type="button" class="btn-delete-module" onclick="deleteActiveChapter()" title="Delete this entire item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            <span>Delete</span>
+          </button>
+        </div>
       </div>
 
       <!-- Parts in Active Chapter Header -->
@@ -783,7 +823,9 @@
     const newChapter = {
       id: `module-${Date.now()}`,
       moduleNumber: count,
-      chapterTitle: `Chapter ${numStr}: New Topic`,
+      labelType: 'Chapter',
+      customNumber: String(count),
+      chapterTitle: `New Topic ${numStr}`,
       description: `Comprehensive revision notes and audio summaries for Chapter ${numStr}`,
       parts: [
         {
@@ -809,6 +851,24 @@
 
     adminState.workingContent.modules.push(newChapter);
     adminState.activeChapterIndex = adminState.workingContent.modules.length - 1;
+    renderChapterTabs();
+    renderActiveChapter();
+    updateStats();
+  };
+
+  // Reorder Active Chapter / Module in Sequence
+  window.moveActiveChapter = function(direction) {
+    collectCurrentChapterData();
+    const modules = adminState.workingContent?.modules || [];
+    const idx = adminState.activeChapterIndex;
+    const targetIdx = idx + direction;
+    if (targetIdx < 0 || targetIdx >= modules.length) return;
+
+    const temp = modules[idx];
+    modules[idx] = modules[targetIdx];
+    modules[targetIdx] = temp;
+    adminState.activeChapterIndex = targetIdx;
+
     renderChapterTabs();
     renderActiveChapter();
     updateStats();
@@ -915,8 +975,12 @@
     const activeMod = adminState.workingContent.modules?.[adminState.activeChapterIndex];
     if (!activeMod) return;
 
+    const chapterTypeSelect = document.getElementById('active-chapter-type');
+    const chapterNumInput = document.getElementById('active-chapter-number');
     const chapterTitleInput = document.getElementById('active-chapter-title');
     const chapterDescInput = document.getElementById('active-chapter-desc');
+    if (chapterTypeSelect) activeMod.labelType = chapterTypeSelect.value;
+    if (chapterNumInput) activeMod.customNumber = chapterNumInput.value.trim();
     if (chapterTitleInput) activeMod.chapterTitle = chapterTitleInput.value.trim();
     if (chapterDescInput) activeMod.description = chapterDescInput.value.trim();
 

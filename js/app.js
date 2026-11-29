@@ -327,6 +327,11 @@ function renderApp() {
     chapterSection.id = `section-${mod.id}`;
 
     // Chapter Header Banner (clickable to collapse/expand)
+    const labelType = (mod.labelType || 'Chapter').toUpperCase();
+    const hasCustomNum = mod.customNumber !== undefined && mod.customNumber !== null;
+    const numStr = hasCustomNum ? String(mod.customNumber).trim() : (mod.moduleNumber ? String(mod.moduleNumber) : '');
+    const badgeText = numStr ? `${labelType} ${numStr}` : labelType;
+
     const cleanChapterTitle = (mod.chapterTitle || 'Chapter').replace(/^Chapter\s*\d+\s*:\s*/i, '').trim() || mod.chapterTitle || 'Chapter';
     const chapterBanner = document.createElement('div');
     chapterBanner.className = 'chapter-banner';
@@ -336,7 +341,7 @@ function renderApp() {
     chapterBanner.setAttribute('aria-controls', `parts-${mod.id}`);
     chapterBanner.innerHTML = `
       <div class="chapter-banner-left">
-        <span class="chapter-badge-label">CHAPTER ${mod.moduleNumber || mIndex + 1}</span>
+        <span class="chapter-badge-label">${badgeText}</span>
         <h2 class="chapter-banner-title">${cleanChapterTitle}</h2>
         ${mod.description ? `<p class="chapter-banner-desc">${mod.description}</p>` : ''}
       </div>

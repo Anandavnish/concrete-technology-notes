@@ -15,6 +15,8 @@
     {
       "id": "module-1",
       "moduleNumber": 1,
+      "labelType": "Chapter",
+      "customNumber": "",
       "chapterTitle": "Special Types of Concrete",
       "description": "Short notes and audio summaries on eight special concretes: properties, mix design changes, IS codes, applications and limitations",
       "parts": [
@@ -77,6 +79,8 @@
     {
       "id": "module-3",
       "moduleNumber": 3,
+      "labelType": "Module",
+      "customNumber": "3",
       "chapterTitle": "Hardened Concrete",
       "description": "Short notes and audio summaries on strength, stress-strain, elasticity, creep, shrinkage, microstructure and NDT of hardened concrete",
       "parts": [
