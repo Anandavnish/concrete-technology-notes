@@ -6,7 +6,7 @@
     "institution": "Civil Engineering Department",
     "code": "CT • 3rd Sem",
     "description": "High-yield short notes, formula sheets, and audio summaries for fast exam revision.",
-    "lastUpdated": "2026-11-28",
+    "lastUpdated": "2026-11-29",
     "examDate": "2026-12-04T09:00:00",
     "examDateLabel": "Exam Date • 04 Dec 2026",
     "siteTheme": "amber"
@@ -32,8 +32,8 @@
             "note": "Short notes PDF ready"
           },
           "audio": {
-            "status": "in_progress",
-            "url": "",
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1WeJMvQjRUTUGaq8jw8XXKVdFjgWnSJaY/view?usp=sharing",
             "fileName": "CT_Special_Concrete_Part01_Audio.mp3",
             "note": "Voice summary in preparation"
           }
