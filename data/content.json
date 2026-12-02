@@ -82,7 +82,7 @@
       "labelType": "Module",
       "customNumber": "3",
       "chapterTitle": "Hardened Concrete",
-      "description": "Total 3 part",
+      "description": "total 3 part and ye notes Gobind Mohan sir ke Module as a context use hua h",
       "parts": [
         {
           "id": "part-3-1",
@@ -114,8 +114,8 @@
             "note": "Short notes PDF ready"
           },
           "audio": {
-            "status": "ready",
-            "url": "https://drive.google.com/file/d/1axlfJeKtqeo4RzTozcolwc2uk3XnWEhx/view?usp=sharing",
+            "status": "in_progress",
+            "url": "",
             "fileName": "CT_Chapter03_Part02_Audio.mp3",
             "note": "Voice summary in preparation"
           }
