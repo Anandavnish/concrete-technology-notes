@@ -87,7 +87,7 @@
         {
           "id": "part-3-1",
           "partNumber": 1,
-          "partTitle": "Part 01: Strength & Testing",
+          "partTitle": "Strength & Testing",
           "topics": "",
           "pdf": {
             "status": "ready",
@@ -105,7 +105,7 @@
         {
           "id": "part-3-2",
           "partNumber": 2,
-          "partTitle": "Part 02: Deformation Behaviour",
+          "partTitle": "Deformation Behaviour",
           "topics": "",
           "pdf": {
             "status": "ready",
@@ -123,7 +123,7 @@
         {
           "id": "part-3-3",
           "partNumber": 3,
-          "partTitle": "Part 03: Microstructure & NDT",
+          "partTitle": "Microstructure & NDT",
           "topics": "",
           "pdf": {
             "status": "ready",
