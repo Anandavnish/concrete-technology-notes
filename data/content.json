@@ -96,8 +96,8 @@
             "note": "Short notes PDF ready"
           },
           "audio": {
-            "status": "in_progress",
-            "url": "",
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1nXMXwTV6Y9fMzKL4Os7jwWH8KkLYtelT/view?usp=sharing",
             "fileName": "CT_Chapter03_Part01_Audio.mp3",
             "note": "Voice summary in preparation"
           }
