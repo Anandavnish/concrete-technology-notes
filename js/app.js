@@ -10,7 +10,7 @@ const state = {
   audioElement: new Audio(),
   isPlaying: false,
   playbackSpeed: 1.0,
-  collapsedChapters: JSON.parse(localStorage.getItem('ct_collapsed_chapters') || '{}'),
+  collapsedChapters: {},
   activeChapterFilter: 'all'
 };
 
@@ -358,7 +358,6 @@ function renderApp() {
       const btn = chapterBanner.querySelector('.chapter-collapse-btn');
       if (btn) btn.setAttribute('aria-label', `${nextCollapsed ? 'Expand' : 'Collapse'} ${cleanChapterTitle}`);
       state.collapsedChapters[mod.id] = nextCollapsed;
-      localStorage.setItem('ct_collapsed_chapters', JSON.stringify(state.collapsedChapters));
     };
 
     chapterBanner.addEventListener('click', toggleChapterCollapse);
