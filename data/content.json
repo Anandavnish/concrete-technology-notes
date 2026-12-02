@@ -146,16 +146,16 @@
       "labelType": "Module",
       "customNumber": "",
       "chapterTitle": "Mix Concrete",
-      "description": "avl soon",
+      "description": "Total 4 part",
       "parts": [
         {
           "id": "part-3-1",
           "partNumber": 1,
-          "partTitle": "Question types",
+          "partTitle": "Foundations and how to read the IS codes",
           "topics": "pls w8 for a while till generation",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1VRjeI2ZI4y6Tjf7IXtTpS_aMz5oDCnPm/view?usp=drivesdk",
             "fileName": "CT_Chapter03_Part01_Notes.pdf",
             "note": "Drafting revision notes"
           },
@@ -163,6 +163,60 @@
             "status": "in_progress",
             "url": "",
             "fileName": "CT_Chapter03_Part01_Audio.mp3",
+            "note": "Voice summary in preparation"
+          }
+        },
+        {
+          "id": "part-3-5897",
+          "partNumber": 2,
+          "partTitle": "The 10262 method, step by step (grades up to M60)",
+          "topics": "",
+          "pdf": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part02_Notes.pdf",
+            "note": "Drafting revision notes"
+          },
+          "audio": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part02_Audio.mp3",
+            "note": "Voice summary in preparation"
+          }
+        },
+        {
+          "id": "part-3-3881",
+          "partNumber": 3,
+          "partTitle": "Questions 2 and 3",
+          "topics": "",
+          "pdf": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part03_Notes.pdf",
+            "note": "Drafting revision notes"
+          },
+          "audio": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part03_Audio.mp3",
+            "note": "Voice summary in preparation"
+          }
+        },
+        {
+          "id": "part-3-3427",
+          "partNumber": 4,
+          "partTitle": "Question 4, exam strategy, practice",
+          "topics": "",
+          "pdf": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part04_Notes.pdf",
+            "note": "Drafting revision notes"
+          },
+          "audio": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part04_Audio.mp3",
             "note": "Voice summary in preparation"
           }
         }
