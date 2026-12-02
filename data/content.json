@@ -23,8 +23,8 @@
         {
           "id": "part-1-1",
           "partNumber": 1,
-          "partTitle": "Part 01: Lightweight, Cellular & No-Fines Concrete",
-          "topics": "Lightweight aggregates, LWAC, Cellular concrete, AAC and CLC, No-fines concrete, IS 9142, IS 2185, IS 12727",
+          "partTitle": "Lightweight, Cellular & No-Fines Concrete",
+          "topics": "",
           "pdf": {
             "status": "ready",
             "url": "https://drive.google.com/file/d/15hv3qbyofHEuruNMYfJR6oRb8phDuCwS/view?usp=sharing",
@@ -41,8 +41,8 @@
         {
           "id": "part-1-2",
           "partNumber": 2,
-          "partTitle": "Part 02: Heavyweight, Fibre Reinforced & Polymer Concrete",
-          "topics": "Heavyweight aggregates, Radiation shielding, Fibre types, SFRC, SIFCON, ECC, PIC, PCC, Resin concrete, IS 16481, IS 17161",
+          "partTitle": "Heavyweight, Fibre Reinforced & Polymer Concrete",
+          "topics": "",
           "pdf": {
             "status": "ready",
             "url": "https://drive.google.com/file/d/1r0buVvEqV2-xPye-ubo7lHGOTuHVOIit/view?usp=sharing",
@@ -59,8 +59,8 @@
         {
           "id": "part-1-3",
           "partNumber": 3,
-          "partTitle": "Part 03: High-Performance, Self-Compacting & Comparison",
-          "topics": "HSC and UHPC, IS 10262:2019 mix design, SCC fresh tests, Slump flow, L-box, V-funnel, Selection matrix of all eight concretes",
+          "partTitle": "High-Performance, Self-Compacting & Comparison",
+          "topics": "",
           "pdf": {
             "status": "ready",
             "url": "https://drive.google.com/file/d/1O0GZaRi7OKUZWccomW3Wc1bxMulWE3KG/view?usp=sharing",
