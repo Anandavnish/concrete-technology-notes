@@ -10,7 +10,6 @@ const state = {
   audioElement: new Audio(),
   isPlaying: false,
   playbackSpeed: 1.0,
-  studyProgress: JSON.parse(localStorage.getItem('ct_study_progress') || '{}'),
   collapsedChapters: JSON.parse(localStorage.getItem('ct_collapsed_chapters') || '{}'),
   activeChapterFilter: 'all'
 };
@@ -307,7 +306,6 @@ function renderApp() {
         </a>
       </div>
     `;
-    updateStudyTracker();
     updateExamCountdown();
     return;
   }
@@ -319,7 +317,6 @@ function renderApp() {
 
   modulesToDisplay.forEach((mod, mIndex) => {
     const parts = mod.parts || [];
-    const completedPartsInChapter = parts.filter(p => state.studyProgress[p.id]).length;
 
     const isCollapsed = state.collapsedChapters[mod.id] !== false;
     const chapterSection = document.createElement('section');
@@ -346,9 +343,6 @@ function renderApp() {
         ${mod.description ? `<p class="chapter-banner-desc">${mod.description}</p>` : ''}
       </div>
       <div class="chapter-banner-right">
-        <div class="chapter-parts-count-badge">
-          ${completedPartsInChapter} / ${parts.length} Completed
-        </div>
         <button type="button" class="chapter-collapse-btn" aria-label="${isCollapsed ? 'Expand' : 'Collapse'} ${cleanChapterTitle}" tabindex="-1">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="18 15 12 9 6 15"></polyline>
@@ -383,9 +377,8 @@ function renderApp() {
     partsGrid.id = `parts-${mod.id}`;
 
     parts.forEach((part, pIndex) => {
-      const isCompleted = !!state.studyProgress[part.id];
       const partCard = document.createElement('article');
-      partCard.className = `module-card ${isCompleted ? 'completed' : ''}`;
+      partCard.className = 'module-card';
       partCard.id = `card-${part.id}`;
 
       // PDF Info
@@ -413,10 +406,6 @@ function renderApp() {
             <span class="module-week-badge">Part 0${pIndex + 1}</span>
             <h3 class="module-title">${cleanPartTitle}</h3>
           </div>
-          <label class="completion-toggle" title="Mark part as reviewed">
-            <input type="checkbox" ${isCompleted ? 'checked' : ''} onchange="togglePartCompletion('${part.id}')">
-            <span>${isCompleted ? 'Reviewed' : 'Mark Reviewed'}</span>
-          </label>
         </div>
 
         ${topicsHtml ? `<div class="module-topics-row">${topicsHtml}</div>` : ''}
@@ -434,7 +423,6 @@ function renderApp() {
                   <polyline points="10 9 9 9 8 9"></polyline>
                 </svg>
                 <span>Short Notes</span>
-                <span class="deliverable-format-badge">PDF</span>
               </div>
               ${!isPdfReady ? `
                 <span class="status-badge in_progress">
@@ -503,7 +491,6 @@ function renderApp() {
                   <circle cx="18" cy="16" r="3"></circle>
                 </svg>
                 <span>Audio Summary</span>
-                <span class="deliverable-format-badge">MP3</span>
               </div>
               ${!isAudioReady ? `
                 <span class="status-badge in_progress">
@@ -581,7 +568,6 @@ function renderApp() {
     container.appendChild(chapterSection);
   });
 
-  updateStudyTracker();
   updateExamCountdown();
 }
 
@@ -626,50 +612,6 @@ function renderChapterFilters(modules, allParts) {
   });
 
   navContainer.appendChild(tabsStrip);
-}
-
-// ================= Study Tracker =================
-window.togglePartCompletion = function(partId) {
-  state.studyProgress[partId] = !state.studyProgress[partId];
-  localStorage.setItem('ct_study_progress', JSON.stringify(state.studyProgress));
-
-  const card = document.getElementById(`card-${partId}`);
-  if (card) {
-    if (state.studyProgress[partId]) {
-      card.classList.add('completed');
-    } else {
-      card.classList.remove('completed');
-    }
-  }
-
-  updateStudyTracker();
-};
-
-function updateStudyTracker() {
-  if (!state.content || !state.content.modules) return;
-  const allParts = state.content.modules.flatMap(m => m.parts || []);
-  const total = allParts.length;
-
-  if (total === 0) {
-    const fillEl = document.getElementById('tracker-fill');
-    const percentEl = document.getElementById('tracker-percent');
-    const countEl = document.getElementById('tracker-count');
-    if (fillEl) fillEl.style.width = '0%';
-    if (percentEl) percentEl.textContent = '0%';
-    if (countEl) countEl.textContent = 'No parts added';
-    return;
-  }
-
-  const completedCount = allParts.filter(p => state.studyProgress[p.id]).length;
-  const percent = Math.round((completedCount / total) * 100);
-
-  const fillEl = document.getElementById('tracker-fill');
-  const percentEl = document.getElementById('tracker-percent');
-  const countEl = document.getElementById('tracker-count');
-
-  if (fillEl) fillEl.style.width = `${percent}%`;
-  if (percentEl) percentEl.textContent = `${percent}%`;
-  if (countEl) countEl.textContent = `${completedCount} of ${total} completed`;
 }
 
 // ================= Exam Countdown (Adaptive Precision) =================
@@ -1062,21 +1004,20 @@ function initThemeToggle() {
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme') || 'light';
-      const globalTheme = state.content?.course?.siteTheme || 'auto';
-      const preferredDark = isDarkTheme(globalTheme) ? globalTheme : 'dark';
-      const next = isDarkTheme(current) ? 'light' : preferredDark;
+      const next = isDarkTheme(current) ? 'light' : 'dark';
       applyTheme(next);
       localStorage.setItem('ct_theme_override', next);
     });
   }
 
-  // Follow device light/dark mode automatically when siteTheme is 'auto' and user hasn't manually overridden
+  // Once user enables dark mode, follow device light/dark mode changes
   if (window.matchMedia) {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const handleDeviceChange = () => {
-      const globalTheme = state.content?.course?.siteTheme || 'auto';
-      if (globalTheme === 'auto' && !localStorage.getItem('ct_theme_override')) {
-        applyTheme(resolveAutoTheme());
+      if (localStorage.getItem('ct_theme_override') === 'dark') {
+        const next = resolveAutoTheme();
+        applyTheme(next);
+        localStorage.setItem('ct_theme_override', next);
       }
     };
     if (mq.addEventListener) {

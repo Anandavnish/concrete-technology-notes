@@ -12,16 +12,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Application Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=2.9">
+  <link rel="stylesheet" href="css/style.css?v=3.0">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
   <script>
     (function() {
       var override = localStorage.getItem('ct_theme_override');
-      var lastGlobal = localStorage.getItem('ct_last_global_theme') || 'auto';
-      var t = override || lastGlobal;
-      if (t === 'auto') {
-        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-      }
+      var t = (override === 'dark') ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
@@ -82,7 +78,7 @@
         High-yield short notes, formula sheets, and audio summaries for fast exam revision.
       </p>
 
-      <!-- Top Trackers Grid: Exam Countdown & Study Progress -->
+      <!-- Top Tracker: Exam Countdown -->
       <div class="hero-trackers-grid">
         <!-- Exam Countdown Status Card -->
         <div class="study-tracker-card exam-tracker-card">
@@ -103,26 +99,6 @@
               <span class="countdown-pulse-dot" aria-hidden="true"></span>
               <span id="exam-time-left" class="countdown-value">Calculating...</span>
             </div>
-          </div>
-        </div>
-
-        <!-- Study Completion Tracker -->
-        <div class="study-tracker-card">
-          <div class="tracker-info">
-            <div class="tracker-header-title">
-              <svg class="tracker-title-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              <h3>Study Progress</h3>
-            </div>
-            <p id="tracker-count">0 of 12 completed</p>
-          </div>
-          <div class="tracker-progress-wrap">
-            <div class="progress-bar-track">
-              <div id="tracker-fill" class="progress-bar-fill"></div>
-            </div>
-            <span id="tracker-percent" class="tracker-percent">0%</span>
           </div>
         </div>
       </div>
@@ -225,6 +201,6 @@
 
   <!-- Scripts with Cache-Busting -->
   <script src="data/default-content.js?v=2.0"></script>
-  <script src="js/app.js?v=2.8"></script>
+  <script src="js/app.js?v=2.9"></script>
 </body>
 </html>
