@@ -141,8 +141,8 @@ window.DEFAULT_COURSE_DATA = {
                 "note": "Short notes PDF ready"
               },
               "audio": {
-                "status": "in_progress",
-                "url": "",
+                "status": "ready",
+                "url": "https://drive.google.com/file/d/1VtBFfH7kltqwHDcxdNLV7XD84eUEoPbb/view?usp=sharing",
                 "fileName": "CT_Chapter03_Part03_Audio.mp3",
                 "note": "Voice summary in preparation"
               }
@@ -224,8 +224,8 @@ window.DEFAULT_COURSE_DATA = {
             "note": "Short notes PDF ready"
           },
           "audio": {
-            "status": "in_progress",
-            "url": "",
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1VtBFfH7kltqwHDcxdNLV7XD84eUEoPbb/view?usp=sharing",
             "fileName": "CT_Chapter03_Part03_Audio.mp3",
             "note": "Voice summary in preparation"
           }
