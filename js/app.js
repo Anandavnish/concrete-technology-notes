@@ -11,6 +11,7 @@ const state = {
   isPlaying: false,
   playbackSpeed: 1.0,
   collapsedChapters: {},
+  activeModuleVariant: {},
   activeChapterFilter: 'all'
 };
 
@@ -316,7 +317,14 @@ function renderApp() {
     : modules.filter((m, i) => `chapter-${i}` === state.activeChapterFilter || m.id === state.activeChapterFilter);
 
   modulesToDisplay.forEach((mod, mIndex) => {
-    const parts = mod.parts || [];
+    const variants = Array.isArray(mod.variants) && mod.variants.length > 0 ? mod.variants : null;
+    const activeVariant = variants
+      ? (variants.find(v => v.id === state.activeModuleVariant[mod.id]) || variants[0])
+      : null;
+    const parts = activeVariant ? (activeVariant.parts || []) : (mod.parts || []);
+    const displayDesc = (activeVariant && activeVariant.description !== undefined)
+      ? activeVariant.description
+      : mod.description;
 
     const isCollapsed = state.collapsedChapters[mod.id] !== false;
     const chapterSection = document.createElement('section');
@@ -340,7 +348,7 @@ function renderApp() {
       <div class="chapter-banner-left">
         <span class="chapter-badge-label">${badgeText}</span>
         <h2 class="chapter-banner-title">${cleanChapterTitle}</h2>
-        ${mod.description ? `<p class="chapter-banner-desc">${mod.description}</p>` : ''}
+        ${displayDesc ? `<p class="chapter-banner-desc">${displayDesc}</p>` : ''}
       </div>
       <div class="chapter-banner-right">
         <button type="button" class="chapter-collapse-btn" aria-label="${isCollapsed ? 'Expand' : 'Collapse'} ${cleanChapterTitle}" tabindex="-1">
@@ -374,6 +382,35 @@ function renderApp() {
     const partsGrid = document.createElement('div');
     partsGrid.className = 'chapter-parts-grid';
     partsGrid.id = `parts-${mod.id}`;
+
+    if (variants) {
+      const switcherBar = document.createElement('div');
+      switcherBar.className = 'variant-switcher-bar';
+
+      const pillToggle = document.createElement('div');
+      pillToggle.className = 'variant-pill-toggle';
+      pillToggle.setAttribute('role', 'tablist');
+      pillToggle.setAttribute('aria-label', `${cleanChapterTitle} notes source`);
+
+      variants.forEach((v) => {
+        const isActive = activeVariant && activeVariant.id === v.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `variant-pill-btn ${isActive ? 'is-active' : ''}`;
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.textContent = v.label;
+        btn.addEventListener('click', () => {
+          state.activeModuleVariant[mod.id] = v.id;
+          state.collapsedChapters[mod.id] = false;
+          renderApp();
+        });
+        pillToggle.appendChild(btn);
+      });
+
+      switcherBar.appendChild(pillToggle);
+      partsGrid.appendChild(switcherBar);
+    }
 
     parts.forEach((part, pIndex) => {
       const partCard = document.createElement('article');

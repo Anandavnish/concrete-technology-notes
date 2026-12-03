@@ -83,6 +83,94 @@
       "customNumber": "3",
       "chapterTitle": "Hardened Concrete",
       "description": "total 3 part and ye notes Gobind Mohan sir ke Module as a context use hua h",
+      "variants": [
+        {
+          "id": "govind-sir",
+          "label": "Govind Sir",
+          "description": "total 3 part and ye notes Gobind Mohan sir ke Module as a context use hua h",
+          "parts": [
+            {
+              "id": "part-3-1",
+              "partNumber": 1,
+              "partTitle": "Strength & Testing",
+              "topics": "",
+              "pdf": {
+                "status": "ready",
+                "url": "https://drive.google.com/file/d/1BKFTIUK3oECWDkvTgKl0refxpOSofqBb/view?usp=sharing",
+                "fileName": "CT_M3_P1_Strength_Tests.pdf",
+                "note": "Short notes PDF ready"
+              },
+              "audio": {
+                "status": "ready",
+                "url": "https://drive.google.com/file/d/1nXMXwTV6Y9fMzKL4Os7jwWH8KkLYtelT/view?usp=sharing",
+                "fileName": "CT_Chapter03_Part01_Audio.mp3",
+                "note": "Voice summary in preparation"
+              }
+            },
+            {
+              "id": "part-3-2",
+              "partNumber": 2,
+              "partTitle": "Deformation Behaviour",
+              "topics": "",
+              "pdf": {
+                "status": "ready",
+                "url": "https://drive.google.com/file/d/1OSzTWlzbrROHxpV15e2DEHtCBuHUINgv/view?usp=sharing",
+                "fileName": "CT_M3_P2_Deformation_Creep_Shrinkage.pdf",
+                "note": "Short notes PDF ready"
+              },
+              "audio": {
+                "status": "in_progress",
+                "url": "",
+                "fileName": "CT_Chapter03_Part02_Audio.mp3",
+                "note": "Voice summary in preparation"
+              }
+            },
+            {
+              "id": "part-3-3",
+              "partNumber": 3,
+              "partTitle": "Microstructure & NDT",
+              "topics": "",
+              "pdf": {
+                "status": "ready",
+                "url": "https://drive.google.com/file/d/1hYIAZXUyI5hDBC2Og41YBvyZPh7O0Om0/view?usp=sharing",
+                "fileName": "CT_M3_P3_Microstructure_NDT.pdf",
+                "note": "Short notes PDF ready"
+              },
+              "audio": {
+                "status": "in_progress",
+                "url": "",
+                "fileName": "CT_Chapter03_Part03_Audio.mp3",
+                "note": "Voice summary in preparation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sanchit-sir",
+          "label": "Sanchit Sir",
+          "description": "Total 1 part",
+          "parts": [
+            {
+              "id": "part-3-sanchit-1",
+              "partNumber": 1,
+              "partTitle": "Hardened Concrete",
+              "topics": "",
+              "pdf": {
+                "status": "ready",
+                "url": "https://drive.google.com/file/d/12QxLz1G4SUftleuI4JpgZNDPAzDwxVeU/view?usp=sharing",
+                "fileName": "CT_Hardened_Concrete_Sanchit_Sir.pdf",
+                "note": "Short notes PDF ready"
+              },
+              "audio": {
+                "status": "in_progress",
+                "url": "",
+                "fileName": "",
+                "note": "Voice summary in preparation"
+              }
+            }
+          ]
+        }
+      ],
       "parts": [
         {
           "id": "part-3-1",

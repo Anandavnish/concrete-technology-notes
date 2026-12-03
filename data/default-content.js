@@ -10,131 +10,71 @@ window.DEFAULT_COURSE_DATA = {
     "institution": "Civil Engineering Department",
     "code": "CT • 3rd Sem",
     "description": "High-yield short notes, formula sheets, and audio summaries for fast exam revision.",
-    "lastUpdated": "2026-11-20",
+    "lastUpdated": "2026-12-02",
     "examDate": "2026-12-04T09:00:00",
     "examDateLabel": "Exam Date • 04 Dec 2026",
-    "siteTheme": "auto"
+    "siteTheme": "light"
   },
   "modules": [
     {
       "id": "module-1",
       "moduleNumber": 1,
-      "chapterTitle": "Chapter 01: Cement & Admixtures",
-      "description": "Cement composition, hydration chemistry, tests, and chemical/mineral admixtures.",
+      "labelType": "Chapter",
+      "customNumber": "",
+      "chapterTitle": "Special Types of Concrete",
+      "description": "Total 3 part",
       "parts": [
         {
           "id": "part-1-1",
           "partNumber": 1,
-          "partTitle": "Part 01: Cement Composition & Hydration",
-          "topics": "Bogue's compounds, hydration process, heat of hydration, types of cement",
+          "partTitle": "Lightweight, Cellular & No-Fines Concrete",
+          "topics": "",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter01_Part01_Notes.pdf",
-            "note": "Ready for upload - Paste Google Drive Link"
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/15hv3qbyofHEuruNMYfJR6oRb8phDuCwS/view?usp=sharing",
+            "fileName": "CT_Special_Concrete_Part01_LWAC.pdf",
+            "note": "Short notes PDF ready"
           },
           "audio": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter01_Part01_Audio.mp3",
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1WeJMvQjRUTUGaq8jw8XXKVdFjgWnSJaY/view?usp=sharing",
+            "fileName": "CT_Special_Concrete_Part01_Audio.mp3",
             "note": "Voice summary in preparation"
           }
         },
         {
           "id": "part-1-2",
           "partNumber": 2,
-          "partTitle": "Part 02: Chemical & Mineral Admixtures",
-          "topics": "Mineral admixtures (fly ash, silica fume, GGBS), superplasticizers, retarders, accelerators",
+          "partTitle": "Heavyweight, Fibre Reinforced & Polymer Concrete",
+          "topics": "",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter01_Part02_Notes.pdf",
-            "note": "Drafting revision notes"
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1r0buVvEqV2-xPye-ubo7lHGOTuHVOIit/view?usp=sharing",
+            "fileName": "CT_Special_Concrete_Part02_Heavyweight_FRC_Polymer.pdf",
+            "note": "Short notes PDF ready"
           },
           "audio": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter01_Part02_Audio.mp3",
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1_pOslI6vCK9Y27AQR4rGShnktgNMN5sM/view?usp=sharing",
+            "fileName": "CT_Special_Concrete_Part02_Audio.mp3",
             "note": "Voice summary in preparation"
           }
         },
         {
           "id": "part-1-3",
           "partNumber": 3,
-          "partTitle": "Part 03: Cement Testing & Quality Control",
-          "topics": "Fineness, standard consistency, setting times, soundness (Le-Chatelier), compressive strength",
+          "partTitle": "High-Performance, Self-Compacting & Comparison",
+          "topics": "",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter01_Part03_Notes.pdf",
-            "note": "Drafting revision notes"
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1O0GZaRi7OKUZWccomW3Wc1bxMulWE3KG/view?usp=sharing",
+            "fileName": "CT_Special_Concrete_Part03_HPC_SCC.pdf",
+            "note": "Short notes PDF ready"
           },
           "audio": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter01_Part03_Audio.mp3",
-            "note": "Voice summary in preparation"
-          }
-        }
-      ]
-    },
-    {
-      "id": "module-2",
-      "moduleNumber": 2,
-      "chapterTitle": "Chapter 02: Aggregates & Mixing Water",
-      "description": "Classification, mechanical & physical properties, grading curves, and water quality.",
-      "parts": [
-        {
-          "id": "part-2-1",
-          "partNumber": 1,
-          "partTitle": "Part 01: Aggregate Classification & Properties",
-          "topics": "Coarse & fine aggregates, particle shape, texture, specific gravity, bulk density, porosity",
-          "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter02_Part01_Notes.pdf",
-            "note": "Drafting revision notes"
-          },
-          "audio": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter02_Part01_Audio.mp3",
-            "note": "Voice summary in preparation"
-          }
-        },
-        {
-          "id": "part-2-2",
-          "partNumber": 2,
-          "partTitle": "Part 02: Grading, Fineness Modulus & Bulking",
-          "topics": "Sieve analysis, grading zones (I to IV), fineness modulus calculation, bulking of sand",
-          "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter02_Part02_Notes.pdf",
-            "note": "Drafting revision notes"
-          },
-          "audio": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter02_Part02_Audio.mp3",
-            "note": "Voice summary in preparation"
-          }
-        },
-        {
-          "id": "part-2-3",
-          "partNumber": 3,
-          "partTitle": "Part 03: Mixing Water & Deleterious Substances",
-          "topics": "Permissible limits of solids, pH value of water, alkali-aggregate reaction, deleterious materials",
-          "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter02_Part03_Notes.pdf",
-            "note": "Drafting revision notes"
-          },
-          "audio": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter02_Part03_Audio.mp3",
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1Zuy6p8l7ShbjYaH9wPZs2MRLwM3R1_Ab/view?usp=sharing",
+            "fileName": "CT_Special_Concrete_Part03_Audio.mp3",
             "note": "Voice summary in preparation"
           }
         }
@@ -143,23 +83,113 @@ window.DEFAULT_COURSE_DATA = {
     {
       "id": "module-3",
       "moduleNumber": 3,
-      "chapterTitle": "Chapter 03: Fresh Concrete & Workability",
-      "description": "Workability principles, field tests, manufacturing processes, compaction and curing.",
+      "labelType": "Module",
+      "customNumber": "3",
+      "chapterTitle": "Hardened Concrete",
+      "description": "total 3 part and ye notes Gobind Mohan sir ke Module as a context use hua h",
+      "variants": [
+        {
+          "id": "govind-sir",
+          "label": "Govind Sir",
+          "description": "total 3 part and ye notes Gobind Mohan sir ke Module as a context use hua h",
+          "parts": [
+            {
+              "id": "part-3-1",
+              "partNumber": 1,
+              "partTitle": "Strength & Testing",
+              "topics": "",
+              "pdf": {
+                "status": "ready",
+                "url": "https://drive.google.com/file/d/1BKFTIUK3oECWDkvTgKl0refxpOSofqBb/view?usp=sharing",
+                "fileName": "CT_M3_P1_Strength_Tests.pdf",
+                "note": "Short notes PDF ready"
+              },
+              "audio": {
+                "status": "ready",
+                "url": "https://drive.google.com/file/d/1nXMXwTV6Y9fMzKL4Os7jwWH8KkLYtelT/view?usp=sharing",
+                "fileName": "CT_Chapter03_Part01_Audio.mp3",
+                "note": "Voice summary in preparation"
+              }
+            },
+            {
+              "id": "part-3-2",
+              "partNumber": 2,
+              "partTitle": "Deformation Behaviour",
+              "topics": "",
+              "pdf": {
+                "status": "ready",
+                "url": "https://drive.google.com/file/d/1OSzTWlzbrROHxpV15e2DEHtCBuHUINgv/view?usp=sharing",
+                "fileName": "CT_M3_P2_Deformation_Creep_Shrinkage.pdf",
+                "note": "Short notes PDF ready"
+              },
+              "audio": {
+                "status": "in_progress",
+                "url": "",
+                "fileName": "CT_Chapter03_Part02_Audio.mp3",
+                "note": "Voice summary in preparation"
+              }
+            },
+            {
+              "id": "part-3-3",
+              "partNumber": 3,
+              "partTitle": "Microstructure & NDT",
+              "topics": "",
+              "pdf": {
+                "status": "ready",
+                "url": "https://drive.google.com/file/d/1hYIAZXUyI5hDBC2Og41YBvyZPh7O0Om0/view?usp=sharing",
+                "fileName": "CT_M3_P3_Microstructure_NDT.pdf",
+                "note": "Short notes PDF ready"
+              },
+              "audio": {
+                "status": "in_progress",
+                "url": "",
+                "fileName": "CT_Chapter03_Part03_Audio.mp3",
+                "note": "Voice summary in preparation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sanchit-sir",
+          "label": "Sanchit Sir",
+          "description": "Total 1 part",
+          "parts": [
+            {
+              "id": "part-3-sanchit-1",
+              "partNumber": 1,
+              "partTitle": "Hardened Concrete",
+              "topics": "",
+              "pdf": {
+                "status": "ready",
+                "url": "https://drive.google.com/file/d/12QxLz1G4SUftleuI4JpgZNDPAzDwxVeU/view?usp=sharing",
+                "fileName": "CT_Hardened_Concrete_Sanchit_Sir.pdf",
+                "note": "Short notes PDF ready"
+              },
+              "audio": {
+                "status": "in_progress",
+                "url": "",
+                "fileName": "",
+                "note": "Voice summary in preparation"
+              }
+            }
+          ]
+        }
+      ],
       "parts": [
         {
           "id": "part-3-1",
           "partNumber": 1,
-          "partTitle": "Part 01: Workability & Field Measurement",
-          "topics": "Factors affecting workability, slump test, compaction factor test, Vee-Bee consistometer, flow table",
+          "partTitle": "Strength & Testing",
+          "topics": "",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter03_Part01_Notes.pdf",
-            "note": "Drafting revision notes"
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1BKFTIUK3oECWDkvTgKl0refxpOSofqBb/view?usp=sharing",
+            "fileName": "CT_M3_P1_Strength_Tests.pdf",
+            "note": "Short notes PDF ready"
           },
           "audio": {
-            "status": "in_progress",
-            "url": "",
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1nXMXwTV6Y9fMzKL4Os7jwWH8KkLYtelT/view?usp=sharing",
             "fileName": "CT_Chapter03_Part01_Audio.mp3",
             "note": "Voice summary in preparation"
           }
@@ -167,13 +197,13 @@ window.DEFAULT_COURSE_DATA = {
         {
           "id": "part-3-2",
           "partNumber": 2,
-          "partTitle": "Part 02: Segregation, Bleeding & Manufacturing",
-          "topics": "Segregation prevention, bleeding causes and effects, batching, mixing types, transportation methods",
+          "partTitle": "Deformation Behaviour",
+          "topics": "",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter03_Part02_Notes.pdf",
-            "note": "Drafting revision notes"
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1OSzTWlzbrROHxpV15e2DEHtCBuHUINgv/view?usp=sharing",
+            "fileName": "CT_M3_P2_Deformation_Creep_Shrinkage.pdf",
+            "note": "Short notes PDF ready"
           },
           "audio": {
             "status": "in_progress",
@@ -185,13 +215,13 @@ window.DEFAULT_COURSE_DATA = {
         {
           "id": "part-3-3",
           "partNumber": 3,
-          "partTitle": "Part 03: Compaction, Curing & Quality Control",
-          "topics": "Vibration techniques, under-compaction vs over-compaction, moist curing, membrane curing, steam curing",
+          "partTitle": "Microstructure & NDT",
+          "topics": "",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter03_Part03_Notes.pdf",
-            "note": "Drafting revision notes"
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1hYIAZXUyI5hDBC2Og41YBvyZPh7O0Om0/view?usp=sharing",
+            "fileName": "CT_M3_P3_Microstructure_NDT.pdf",
+            "note": "Short notes PDF ready"
           },
           "audio": {
             "status": "in_progress",
@@ -203,62 +233,82 @@ window.DEFAULT_COURSE_DATA = {
       ]
     },
     {
-      "id": "module-4",
-      "moduleNumber": 4,
-      "chapterTitle": "Chapter 04: Hardened Concrete & Mix Design",
-      "description": "Strength tests, elasticity, creep, durability factors, and IS 10262 mix design method.",
+      "id": "module-1795943520215",
+      "moduleNumber": 3,
+      "labelType": "Module",
+      "customNumber": "",
+      "chapterTitle": "Mix Concrete",
+      "description": "Total 4 part",
       "parts": [
         {
-          "id": "part-4-1",
+          "id": "part-3-1",
           "partNumber": 1,
-          "partTitle": "Part 01: Strength Properties & Testing",
-          "topics": "Compressive strength, split tensile test, flexural strength, cube vs cylinder strength, maturity concept",
+          "partTitle": "Foundations and how to read the IS codes",
+          "topics": "pls w8 for a while till generation",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter04_Part01_Notes.pdf",
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1VRjeI2ZI4y6Tjf7IXtTpS_aMz5oDCnPm/view?usp=drivesdk",
+            "fileName": "CT_Chapter03_Part01_Notes.pdf",
             "note": "Drafting revision notes"
           },
           "audio": {
             "status": "in_progress",
             "url": "",
-            "fileName": "CT_Chapter04_Part01_Audio.mp3",
+            "fileName": "CT_Chapter03_Part01_Audio.mp3",
             "note": "Voice summary in preparation"
           }
         },
         {
-          "id": "part-4-2",
+          "id": "part-3-5897",
           "partNumber": 2,
-          "partTitle": "Part 02: Elasticity, Creep, Shrinkage & Durability",
-          "topics": "Modulus of elasticity, drying shrinkage, factors affecting creep, permeability, sulfate attack, carbonation",
+          "partTitle": "The 10262 method, step by step (grades up to M60)",
+          "topics": "",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter04_Part02_Notes.pdf",
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1-goMmCPyg4nUG2HyLprve48tmU9abElH/view?usp=sharing",
+            "fileName": "CT_Chapter03_Part02_Notes.pdf",
             "note": "Drafting revision notes"
           },
           "audio": {
             "status": "in_progress",
             "url": "",
-            "fileName": "CT_Chapter04_Part02_Audio.mp3",
+            "fileName": "CT_Chapter03_Part02_Audio.mp3",
             "note": "Voice summary in preparation"
           }
         },
         {
-          "id": "part-4-3",
+          "id": "part-3-3881",
           "partNumber": 3,
-          "partTitle": "Part 03: Concrete Mix Design (IS 10262)",
-          "topics": "Target mean strength, w/c ratio selection, water content, aggregate proportions, step-by-step numericals",
+          "partTitle": "Questions 2 and 3",
+          "topics": "",
           "pdf": {
-            "status": "in_progress",
-            "url": "",
-            "fileName": "CT_Chapter04_Part03_Notes.pdf",
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1gkCqH2HzKp5z2u4RKIHdJBz-Txdivtmf/view?usp=sharing",
+            "fileName": "CT_Chapter03_Part03_Notes.pdf",
             "note": "Drafting revision notes"
           },
           "audio": {
             "status": "in_progress",
             "url": "",
-            "fileName": "CT_Chapter04_Part03_Audio.mp3",
+            "fileName": "CT_Chapter03_Part03_Audio.mp3",
+            "note": "Voice summary in preparation"
+          }
+        },
+        {
+          "id": "part-3-3427",
+          "partNumber": 4,
+          "partTitle": "Question 4, exam strategy, practice",
+          "topics": "",
+          "pdf": {
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/1GAX1RCACvSSeSqt8nJkTvnVqeajpBSfJ/view?usp=sharing",
+            "fileName": "CT_Chapter03_Part04_Notes.pdf",
+            "note": "Drafting revision notes"
+          },
+          "audio": {
+            "status": "in_progress",
+            "url": "",
+            "fileName": "CT_Chapter03_Part04_Audio.mp3",
             "note": "Voice summary in preparation"
           }
         }
