@@ -318,11 +318,15 @@ function renderApp() {
 
   modulesToDisplay.forEach((mod, mIndex) => {
     const variants = Array.isArray(mod.variants) && mod.variants.length > 0 ? mod.variants : null;
-    const activeVariant = variants
+    const showVariantSwitcher = !!(variants && variants.length > 1);
+    const activeVariant = showVariantSwitcher
       ? (variants.find(v => v.id === state.activeModuleVariant[mod.id]) || variants[0])
       : null;
-    const parts = activeVariant ? (activeVariant.parts || []) : (mod.parts || []);
-    const displayDesc = (activeVariant && activeVariant.description !== undefined)
+    const isPrimaryVariant = !activeVariant || activeVariant.id === variants[0].id;
+    const parts = isPrimaryVariant
+      ? (mod.parts || activeVariant?.parts || [])
+      : (activeVariant.parts || []);
+    const displayDesc = (!isPrimaryVariant && activeVariant && activeVariant.description !== undefined)
       ? activeVariant.description
       : mod.description;
 
@@ -383,7 +387,7 @@ function renderApp() {
     partsGrid.className = 'chapter-parts-grid';
     partsGrid.id = `parts-${mod.id}`;
 
-    if (variants) {
+    if (showVariantSwitcher) {
       const switcherBar = document.createElement('div');
       switcherBar.className = 'variant-switcher-bar';
 

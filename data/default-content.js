@@ -10,7 +10,7 @@ window.DEFAULT_COURSE_DATA = {
     "institution": "Civil Engineering Department",
     "code": "CT • 3rd Sem",
     "description": "High-yield short notes, formula sheets, and audio summaries for fast exam revision.",
-    "lastUpdated": "2026-12-02",
+    "lastUpdated": "2026-12-03",
     "examDate": "2026-12-04T09:00:00",
     "examDateLabel": "Exam Date • 04 Dec 2026",
     "siteTheme": "light"
@@ -123,8 +123,8 @@ window.DEFAULT_COURSE_DATA = {
                 "note": "Short notes PDF ready"
               },
               "audio": {
-                "status": "in_progress",
-                "url": "",
+                "status": "ready",
+                "url": "https://drive.google.com/file/d/15BoBEzd715iC0wnygFX6MHYjn5kQD3iT/view?usp=sharing",
                 "fileName": "CT_Chapter03_Part02_Audio.mp3",
                 "note": "Voice summary in preparation"
               }
@@ -206,8 +206,8 @@ window.DEFAULT_COURSE_DATA = {
             "note": "Short notes PDF ready"
           },
           "audio": {
-            "status": "in_progress",
-            "url": "",
+            "status": "ready",
+            "url": "https://drive.google.com/file/d/15BoBEzd715iC0wnygFX6MHYjn5kQD3iT/view?usp=sharing",
             "fileName": "CT_Chapter03_Part02_Audio.mp3",
             "note": "Voice summary in preparation"
           }

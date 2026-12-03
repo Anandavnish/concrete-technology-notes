@@ -20,8 +20,36 @@
     isAuthenticated: false,
     isLocalMode: false,
     fileSha: null,
-    activeChapterIndex: 0
+    activeChapterIndex: 0,
+    activeVariantIndex: 0
   };
+
+  function getActiveVariantContext(activeMod) {
+    if (!activeMod) return { variants: null, activeVariant: null, parts: [] };
+    if (Array.isArray(activeMod.variants) && activeMod.variants.length > 0) {
+      if (adminState.activeVariantIndex < 0 || adminState.activeVariantIndex >= activeMod.variants.length) {
+        adminState.activeVariantIndex = 0;
+      }
+      // Keep primary variant (index 0) and mod.parts unified
+      if (!Array.isArray(activeMod.variants[0].parts)) {
+        activeMod.variants[0].parts = activeMod.parts || [];
+      }
+      activeMod.parts = activeMod.variants[0].parts;
+      const activeVariant = activeMod.variants[adminState.activeVariantIndex];
+      activeVariant.parts = activeVariant.parts || [];
+      return {
+        variants: activeMod.variants,
+        activeVariant,
+        parts: activeVariant.parts
+      };
+    }
+    activeMod.parts = activeMod.parts || [];
+    return {
+      variants: null,
+      activeVariant: null,
+      parts: activeMod.parts
+    };
+  }
 
   // Helper: Detect Device Platform
   function getDevicePlatform() {
@@ -421,6 +449,7 @@
   window.selectChapter = function(idx) {
     collectCurrentChapterData();
     adminState.activeChapterIndex = idx;
+    adminState.activeVariantIndex = 0;
     renderChapterTabs();
     renderActiveChapter();
   };
@@ -447,7 +476,8 @@
       return;
     }
 
-    const parts = activeMod.parts || [];
+    const variantCtx = getActiveVariantContext(activeMod);
+    const parts = variantCtx.parts;
 
     const wrapper = document.createElement('div');
     wrapper.className = 'admin-active-chapter-card';
@@ -535,6 +565,51 @@
             <span>Delete</span>
           </button>
         </div>
+      </div>
+
+      <!-- Notes Source Switcher (Global for any Chapter/Module) -->
+      <div class="admin-variant-bar">
+        <div class="admin-variant-top">
+          <div>
+            <span class="admin-field-label" style="display: block; margin-bottom: 2px;">Notes Sources (Pill Switcher)</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">
+              ${variantCtx.variants && variantCtx.variants.length > 1
+                ? 'Pill switcher is visible on the portal because 2+ sources exist.'
+                : 'Add another source to enable the pill switcher on the portal (hidden when only 1 source).'}
+            </span>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" class="btn-deliverable btn-secondary-action" onclick="addModuleVariant()" style="padding: 6px 10px; font-size: 0.76rem;">
+              + Add Source
+            </button>
+            ${variantCtx.variants && variantCtx.variants.length > 1 ? `
+              <button type="button" class="btn-delete-module" onclick="removeActiveVariant()" style="padding: 6px 10px; font-size: 0.76rem;">
+                Remove Source
+              </button>
+            ` : ''}
+          </div>
+        </div>
+        ${variantCtx.variants ? `
+          <div class="admin-variant-controls">
+            <div class="variant-pill-toggle">
+              ${variantCtx.variants.map((v, vIdx) => `
+                <button type="button" class="variant-pill-btn ${vIdx === adminState.activeVariantIndex ? 'is-active' : ''}" onclick="selectModuleVariant(${vIdx})">
+                  ${v.label || `Source ${vIdx + 1}`}
+                </button>
+              `).join('')}
+            </div>
+            <div style="flex: 1; min-width: 180px;">
+              <input
+                type="text"
+                id="active-variant-label"
+                class="admin-field-input"
+                value="${variantCtx.activeVariant?.label || ''}"
+                placeholder="Source label (e.g. Govind Sir)"
+                oninput="handleVariantLabelInput()"
+              >
+            </div>
+          </div>
+        ` : ''}
       </div>
 
       <!-- Parts in Active Chapter Header -->
@@ -851,6 +926,7 @@
 
     adminState.workingContent.modules.push(newChapter);
     adminState.activeChapterIndex = adminState.workingContent.modules.length - 1;
+    adminState.activeVariantIndex = 0;
     renderChapterTabs();
     renderActiveChapter();
     updateStats();
@@ -887,6 +963,91 @@
     if (adminState.activeChapterIndex >= modules.length) {
       adminState.activeChapterIndex = Math.max(0, modules.length - 1);
     }
+    adminState.activeVariantIndex = 0;
+    renderChapterTabs();
+    renderActiveChapter();
+    updateStats();
+  };
+
+  // Switch / Manage Module Source Variants
+  window.selectModuleVariant = function(vIdx) {
+    collectCurrentChapterData();
+    adminState.activeVariantIndex = vIdx;
+    renderActiveChapter();
+    updateStats();
+  };
+
+  window.handleVariantLabelInput = function() {
+    const activeMod = adminState.workingContent?.modules?.[adminState.activeChapterIndex];
+    const ctx = getActiveVariantContext(activeMod);
+    const labelInput = document.getElementById('active-variant-label');
+    if (ctx.activeVariant && labelInput) {
+      ctx.activeVariant.label = labelInput.value;
+      const pillBtns = document.querySelectorAll('.admin-variant-controls .variant-pill-btn');
+      if (pillBtns[adminState.activeVariantIndex]) {
+        pillBtns[adminState.activeVariantIndex].textContent = labelInput.value.trim() || `Source ${adminState.activeVariantIndex + 1}`;
+      }
+    }
+  };
+
+  window.addModuleVariant = function() {
+    collectCurrentChapterData();
+    const activeMod = adminState.workingContent?.modules?.[adminState.activeChapterIndex];
+    if (!activeMod) return;
+
+    if (!Array.isArray(activeMod.variants) || activeMod.variants.length === 0) {
+      activeMod.variants = [
+        {
+          id: `source-1`,
+          label: 'Source 1',
+          description: activeMod.description || '',
+          parts: activeMod.parts || []
+        }
+      ];
+      activeMod.parts = activeMod.variants[0].parts;
+    }
+
+    const nextNum = activeMod.variants.length + 1;
+    const chNum = adminState.activeChapterIndex + 1;
+    activeMod.variants.push({
+      id: `source-${Date.now().toString().slice(-4)}`,
+      label: `Source ${nextNum}`,
+      description: 'Total 1 part',
+      parts: [
+        {
+          id: `part-${chNum}-v${nextNum}-1`,
+          partNumber: 1,
+          partTitle: activeMod.chapterTitle || 'Part 01',
+          topics: '',
+          pdf: { status: 'in_progress', url: '', fileName: '', note: 'Drafting revision notes' },
+          audio: { status: 'in_progress', url: '', fileName: '', note: 'Voice summary in preparation' }
+        }
+      ]
+    });
+
+    adminState.activeVariantIndex = activeMod.variants.length - 1;
+    renderActiveChapter();
+    updateStats();
+  };
+
+  window.removeActiveVariant = function() {
+    collectCurrentChapterData();
+    const activeMod = adminState.workingContent?.modules?.[adminState.activeChapterIndex];
+    if (!activeMod || !Array.isArray(activeMod.variants) || activeMod.variants.length <= 1) return;
+
+    const target = activeMod.variants[adminState.activeVariantIndex];
+    if (!confirm(`Remove source "${target?.label || 'this source'}"?`)) return;
+
+    activeMod.variants.splice(adminState.activeVariantIndex, 1);
+    adminState.activeVariantIndex = 0;
+
+    if (activeMod.variants.length === 1) {
+      activeMod.parts = activeMod.variants[0].parts || [];
+      delete activeMod.variants;
+    } else {
+      activeMod.parts = activeMod.variants[0].parts || [];
+    }
+
     renderChapterTabs();
     renderActiveChapter();
     updateStats();
@@ -898,8 +1059,9 @@
     const activeMod = adminState.workingContent.modules[adminState.activeChapterIndex];
     if (!activeMod) return;
 
-    activeMod.parts = activeMod.parts || [];
-    const count = activeMod.parts.length + 1;
+    const ctx = getActiveVariantContext(activeMod);
+    const targetParts = ctx.parts;
+    const count = targetParts.length + 1;
     const partNum = count < 10 ? `0${count}` : `${count}`;
     const chNum = adminState.activeChapterIndex + 1;
     const chNumStr = chNum < 10 ? `0${chNum}` : `${chNum}`;
@@ -923,14 +1085,17 @@
       }
     };
 
-    activeMod.parts.push(newPart);
+    targetParts.push(newPart);
+    if (ctx.variants && adminState.activeVariantIndex === 0) {
+      activeMod.parts = targetParts;
+    }
     renderChapterTabs();
     renderActiveChapter();
     updateStats();
 
     // Scroll to the new part
     setTimeout(() => {
-      const newCard = document.getElementById(`part-card-${activeMod.parts.length - 1}`);
+      const newCard = document.getElementById(`part-card-${targetParts.length - 1}`);
       if (newCard) newCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 100);
   };
@@ -939,12 +1104,16 @@
   window.deletePartFromActiveChapter = function(pIdx) {
     collectCurrentChapterData();
     const activeMod = adminState.workingContent.modules[adminState.activeChapterIndex];
-    if (!activeMod || !activeMod.parts || !activeMod.parts[pIdx]) return;
+    const ctx = getActiveVariantContext(activeMod);
+    if (!activeMod || !ctx.parts || !ctx.parts[pIdx]) return;
 
-    const confirmed = confirm(`Delete "${activeMod.parts[pIdx].partTitle || 'this part'}"?`);
+    const confirmed = confirm(`Delete "${ctx.parts[pIdx].partTitle || 'this part'}"?`);
     if (!confirmed) return;
 
-    activeMod.parts.splice(pIdx, 1);
+    ctx.parts.splice(pIdx, 1);
+    if (ctx.variants && adminState.activeVariantIndex === 0) {
+      activeMod.parts = ctx.parts;
+    }
     renderChapterTabs();
     renderActiveChapter();
     updateStats();
@@ -984,8 +1153,16 @@
     if (chapterTitleInput) activeMod.chapterTitle = chapterTitleInput.value.trim();
     if (chapterDescInput) activeMod.description = chapterDescInput.value.trim();
 
-    // 3. Active Chapter Parts
-    const parts = activeMod.parts || [];
+    // 3. Active Chapter Variant & Parts
+    const ctx = getActiveVariantContext(activeMod);
+    const variantLabelInput = document.getElementById('active-variant-label');
+    if (ctx.activeVariant && variantLabelInput) {
+      ctx.activeVariant.label = variantLabelInput.value.trim() || ctx.activeVariant.label;
+    }
+    if (ctx.variants && adminState.activeVariantIndex === 0) {
+      ctx.variants[0].description = activeMod.description || '';
+    }
+    const parts = ctx.parts;
     parts.forEach((part, pIdx) => {
       const partTitleInput = document.getElementById(`part-title-${pIdx}`);
       const partTopicsInput = document.getElementById(`part-topics-${pIdx}`);
@@ -1009,6 +1186,10 @@
         part.audio.status = val.length > 10 ? 'ready' : 'in_progress';
       }
     });
+
+    if (ctx.variants && adminState.activeVariantIndex === 0) {
+      activeMod.parts = parts;
+    }
   }
 
   // Update Summary Stats Header across ALL chapters and parts
