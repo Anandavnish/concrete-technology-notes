@@ -722,16 +722,17 @@ function updateExamCountdown() {
   const deadlineMs = getExamDeadlineMs();
   const result = formatTimeLeft(deadlineMs);
 
-  textEl.textContent = result.label;
-
-  badgeEl.classList.remove('urgent', 'overdue');
+  badgeEl.classList.remove('urgent', 'overdue', 'done');
   if (result.isOverdue) {
-    badgeEl.classList.add('overdue');
-    badgeEl.setAttribute('title', `Exam date passed (${result.label})`);
+    textEl.textContent = 'Done';
+    badgeEl.classList.add('done');
+    badgeEl.setAttribute('title', `Exam completed (${result.durationText} ago)`);
   } else if (result.totalHours < 48) {
+    textEl.textContent = result.label;
     badgeEl.classList.add('urgent');
     badgeEl.setAttribute('title', `Exam approaching: ${result.label}`);
   } else {
+    textEl.textContent = result.label;
     badgeEl.setAttribute('title', `Target Exam Date: 04 Dec 2026 • ${result.label}`);
   }
 

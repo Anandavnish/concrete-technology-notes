@@ -416,6 +416,21 @@ body {
   50% { opacity: 0.65; }
 }
 
+/* Done state: Exam date has passed */
+.exam-time-badge.done {
+  background: var(--status-ready-bg);
+  border-color: var(--status-ready-border);
+  color: var(--status-ready-text);
+}
+
+.exam-time-badge.done .countdown-pulse-dot {
+  background-color: var(--status-ready-dot);
+}
+
+.exam-time-badge.done .countdown-pulse-dot::after {
+  display: none;
+}
+
 /* ================= Modules Grid ================= */
 .section-heading-bar {
   display: flex;
